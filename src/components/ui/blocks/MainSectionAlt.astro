@@ -1,0 +1,65 @@
+---
+// Import PrimaryCTA component
+import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
+import SecondaryCTA from "@components/ui/buttons/SecondaryCTA.astro";
+
+// Destructure the props passed to the Astro component
+const {
+  title,
+  titleClass = "mb-4 text-balance text-4xl font-extrabold tracking-tight text-neutral-800 dark:text-neutral-200",
+  content,
+  contentClass = "mb-4 max-w-full text-pretty font-normal text-neutral-600 dark:text-neutral-400 sm:text-xl",
+  primaryBtnTitle,
+  primaryBtnURL,
+  secondaryBtnTitle,
+  secondaryBtnURL,
+} = Astro.props;
+// Define TypeScript interface for props
+interface Props {
+  title?: string;
+  titleClass?: string;
+  content?: Array<string>;
+  contentClass?: string;
+  primaryBtnTitle?: string;
+  primaryBtnURL?: string;
+  secondaryBtnTitle?: string;
+  secondaryBtnURL?: string;
+}
+---
+
+<!-- Root section of the component -->
+<section
+  class="mx-auto mt-10 max-w-full px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-14 2xl:max-w-full"
+>
+  <div class="max-w-full">
+    <!-- Section title -->
+     {title && (
+    <h1
+      class={titleClass}
+    >
+        <Fragment set:html={title} />
+    </h1>
+    )}
+    <!-- Content -->
+    {
+       content && content.map(
+            (text) => {
+                return (<p class={contentClass}><Fragment set:html={text} /></p>);
+            }
+        )
+    }
+    { ((primaryBtnTitle && primaryBtnURL) || (secondaryBtnTitle && secondaryBtnURL)) && (
+      <div class="mt-7 grid w-full gap-3 sm:inline-flex">
+        { primaryBtnTitle && primaryBtnURL && (
+            <PrimaryCTA title={primaryBtnTitle} url={primaryBtnURL} />
+          )
+        }
+        {
+          secondaryBtnTitle && secondaryBtnURL && (
+            <SecondaryCTA title={secondaryBtnTitle} url={secondaryBtnURL} />
+          )
+        }
+      </div>
+    )}
+  </div>
+</section>

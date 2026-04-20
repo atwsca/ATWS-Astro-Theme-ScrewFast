@@ -1,40 +1,39 @@
+const siteName = "Vétérinaire BrightPaws";
+
+const atwsFooter = '<a class="text-orange-500 dark:text-yellow-500" href="https://www.atws.ca/kamloops-website-design/">Conception web</a> et <a class="text-orange-500 dark:text-yellow-500" href="https://www.atws.ca/kamloops-seo/">SEO</a> à Kamloops fournis par <a class="text-orange-500 dark:text-yellow-500" href="https://www.atws.ca/">Adroit Technologies</a>. Tous droits réservés.';
+
 const navBarLinks = [
-  { name: 'Accueil', url: '/fr' },
-  { name: 'Produits', url: '/fr/products' },
-  { name: 'Services', url: '/fr/services' },
-  { name: 'Blog', url: '/fr/blog' },
-  { name: 'Contact', url: '/fr/contact' },
+  { name: "Accueil", url: "/fr" },
+  { name: "À propos", url: "/fr/about" },
+  { name: "Services", url: "/fr/services" },
+  { name: "Rendez-vous", url: "/fr/appointments" },
+  { name: "Ressources", url: "#" },
+  { name: "Contact", url: "/fr/contact" },
 ];
 
 const footerLinks = [
   {
-    section: 'Écosystème',
-    links: [
-      { name: 'Documentation', url: '/fr/welcome-to-docs/' },
-      { name: 'Outils et Équipements', url: '/fr/products' },
-      { name: 'Services de Construction', url: '/fr/services' },
-    ],
-  },
-  {
-    section: 'Société',
-    links: [
-      { name: 'À propos de nous', url: '#' },
-      { name: 'Blog', url: '/fr/blog' },
-      { name: 'Carrières', url: '#' },
-      { name: 'Clients', url: '#' },
-    ],
-  },
+		section: "Vétérinaire BrightPaws",
+		links: [
+			{ name: "Accueil", url: "/fr" },
+      { name: "À propos", url: "/fr/about" },
+      { name: "Services", url: "/fr/services" },
+      { name: "Rendez-vous", url: "/fr/appointments" },
+      { name: "Ressources", url: "#" },
+      { name: "Contact", url: "/fr/contact" },
+		],
+	},
+  
 ];
 
 const socialLinks = {
-  facebook: '#',
-  x: '#',
-  github: 'https://github.com/mearashadowfax/ScrewFast',
-  google: '#',
-  slack: '#',
+  facebook: "#",
+  x: "#",
 };
 
 export default {
+  siteName,
+  atwsFooter,
   navBarLinks,
   footerLinks,
   socialLinks,

@@ -1,0 +1,88 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import HeroSection from "@components/sections/landing/HeroSection.astro";
+import heroImage from "@images/hero-image.avif";   
+
+import MainSectionAlt from "@/components/ui/blocks/MainSectionAlt.astro";
+import FeaturesGeneral from "@/components/sections/features/FeaturesGeneral.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { SITE } from "@data/constants";
+
+const pageTitle: string = `À propos | ${SITE.title_fr}`;
+---
+<MainLayout
+  title={pageTitle}
+  lang="fr"
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE.url}/fr/about`,
+    "url": `${SITE.url}/fr/about`,
+    "name": `À propos | ${SITE.title_fr}`,
+    "description":
+      "Découvrez Vétérinaire BrightPaws, une clinique offrant des soins vétérinaires attentionnés, une équipe expérimentée et une approche moderne pour accompagner votre animal à chaque étape de sa vie.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "url": SITE.url,
+      "name": SITE.title_fr,
+      "description": SITE.description_fr,
+    },
+    "inLanguage": "fr-CA",
+  }}
+>
+    <HeroSection
+        title=`Votre <span
+            class="text-yellow-500 dark:text-yellow-400">équipe vétérinaire</span> de confiance`
+        subTitle="Chez Vétérinaire BrightPaws, nous nous engageons à offrir des soins de qualité et empreints de compassion à chaque animal qui franchit nos portes. Notre équipe allie expérience, pratiques vétérinaires modernes et un véritable amour des animaux pour garantir à vos compagnons une vie longue, saine et heureuse."
+        withReview={false}
+        src={heroImage}
+        alt=" "
+    />
+    <MainSectionAlt
+        content={
+            [
+                `Chez <span class="font-bold">Vétérinaire BrightPaws</span>, nous considérons les animaux de compagnie comme des membres de la famille. C’est pourquoi nous avons bâti notre clinique autour d’une mission simple : offrir des soins vétérinaires exceptionnels dans un environnement chaleureux et bienveillant.`,
+                `Des examens de routine aux traitements plus avancés, notre objectif est de rendre chaque visite aussi agréable et sereine que possible, tant pour les animaux que pour leurs propriétaires. Nous prenons le temps d'écouter, de répondre à vos questions et d'élaborer des plans de soins personnalisés, adaptés aux besoins spécifiques de chaque animal.`,
+                `Notre clinique est équipée d'outils de diagnostic et de traitements modernes, ce qui nous permet de vous offrir des soins fiables et à la pointe de la technologie. Qu'il s'agisse d'une première visite pour un chiot ou du suivi d'un animal âgé, nous sommes là pour vous accompagner à chaque étape.`,
+            ]},
+    />
+    <FeaturesGeneral
+            title=`Pourquoi choisir Vétérinaire BrightPaws`
+            subTitle=`Chez Vétérinaire BrightPaws, nous nous engageons à offrir des soins exceptionnels aux animaux et à leurs propriétaires. Notre approche allie compassion, expérience et pratiques vétérinaires modernes pour que chaque visite soit agréable, instructive et entièrement dédiée au bien-être de votre animal.`
+            features={
+                [
+                    {
+                        heading: "Soins compatissants",
+                        content: "Nous traitons chaque animal avec gentillesse, patience et respect, en veillant à ce qu'il se sente en sécurité et à l'aise lors de chaque visite.",
+                        svg: "heartECG",
+                    },
+                    {
+                        heading: "Équipe expérimentée",
+                        content: "Nos vétérinaires et notre personnel de soutien mettent à profit des années d'expérience et une véritable passion pour la santé animale dans tout ce qu'ils font.",
+                        svg: "groups",
+                    },
+                    {
+                        heading: "Approche moderne",
+                        content: "Nous utilisons les pratiques et technologies vétérinaires actuelles pour fournir des diagnostics précis et des traitements efficaces.",
+                        svg: "dashboardOrange",
+                    },
+                    {
+                        heading: "Service axé sur le client",
+                        content: "Nous croyons en une communication claire et en la construction de relations durables avec les propriétaires d'animaux de compagnie, fondées sur la confiance et la transparence.",
+                        svg: "checkCircleOrange",
+                    },
+                ]
+            }
+    />
+    <MainSectionAlt
+        title=`Votre animal mérite les meilleurs soins.`
+        content={[
+            `Apprenez-en davantage sur nos services ou prenez rendez-vous dès aujourd'hui avec <span class="font-bold">Vétérinaire BrightPaws</span>.`,
+        ]}
+        primaryBtnTitle="Voir les services"
+        primaryBtnURL={getRelativeLocaleUrl("fr", "services")}
+        secondaryBtnTitle="Prendre rendez-vous"
+        secondaryBtnURL={getRelativeLocaleUrl("fr", "appointments")}
+    />
+
+</MainLayout>

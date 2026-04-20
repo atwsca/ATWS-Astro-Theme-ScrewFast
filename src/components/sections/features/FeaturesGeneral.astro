@@ -1,8 +1,9 @@
 ---
 // Import the necessary dependencies
-import { Image } from 'astro:assets';
-import IconBlock from '@components/ui/blocks/IconBlock.astro';
-import Icon from '@components/ui/icons/Icon.astro';
+import { Image } from "astro:assets";
+import IconBlock from "@components/ui/blocks/IconBlock.astro";
+import Icon from "@components/ui/icons/Icon.astro";
+import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
 
 interface Feature {
   heading: string;
@@ -16,9 +17,11 @@ interface Props {
   features?: Feature[];
   src?: any;
   alt?: string;
+  primaryBtn?: string;
+  primaryBtnURL?: string;
 }
 // Define props from Astro
-const { title, subTitle, src, alt, features } = Astro.props;
+const { title, subTitle, src, alt, features, primaryBtn, primaryBtnURL } = Astro.props;
 ---
 
 <section
@@ -60,6 +63,11 @@ const { title, subTitle, src, alt, features } = Astro.props;
           </p>
         )
       }
+      <div class="mt-2 grid w-full gap-3 sm:inline-flex">
+      {primaryBtn && 
+        <PrimaryCTA title={primaryBtn} url={primaryBtnURL} noArrow />
+      }
+      </div>
     </div>
 
     {/* Block to display the IconBlock components */}

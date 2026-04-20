@@ -1,22 +1,22 @@
 [
   {
-    "heading": "Équipes dédiées",
-    "content": "Bénéficiez de nos équipes engagées qui veillent à ce que votre réussite soit personnelle. Comptez sur un accompagnement expert et des résultats exceptionnels tout au long de votre parcours de projet.",
-    "svg": "groups"
+    "heading": "Soins préventifs",
+    "content": "Préservez la bonne santé de vos animaux de compagnie grâce à des examens réguliers, des vaccinations et des bilans de santé.",
+    "svg": "stethoscope"
   },
   {
-    "heading": "Simplicité et accessibilité",
-    "content": "Trouvez des solutions faciles à utiliser et abordables avec la gamme d'outils et d'équipements de ScrewFast. Nos produits simplifient l'approvisionnement et permettent de respecter les budgets de projet.",
-    "svg": "verified"
+    "heading": "Chirurgie et soins d'urgence",
+    "content": "Des vétérinaires qualifiés et une assistance d'urgence 24h/24 et 7j/7 pour les situations imprévues.",
+    "svg": "heartECG"
   },
   {
-    "heading": "Documentation complète",
-    "content": "Intégrez facilement grâce aux guides exhaustifs et aux bibliothèques de ScrewFast. Réalisez une adoption de produit sans faille avec notre ensemble complet de documentation conçu pour votre succès.",
-    "svg": "books"
+    "heading": "Soins dentaires",
+    "content": "Des services dentaires complets pour préserver la santé bucco-dentaire de votre animal.",
+    "svg": "tooth"
   },
   {
-    "heading": "Conception centrée sur l'utilisateur",
-    "content": "Faites l'expérience de la différence avec la conception axée sur l'utilisateur de ScrewFast, où la fonctionnalité rencontre la praticité pour une expérience de travail améliorée.",
-    "svg": "frame"
+    "heading": "Toilettage et pension",
+    "content": "Des services de toilettage confortables et un hébergement sûr et affectueux pour vos animaux de compagnie pendant votre absence.",
+    "svg": "grooming"
   }
 ]

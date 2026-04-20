@@ -1,42 +1,40 @@
 // An array of links for navigation bar
+const siteName = "BrightPaws Vet";
+
+const atwsFooter = 'Kamloops <a class="text-orange-500 dark:text-yellow-500" href="https://www.atws.ca/kamloops-website-design/">Web Design</a> and <a class="text-orange-500 dark:text-yellow-500" href="https://www.atws.ca/kamloops-seo/">SEO</a> Provided by <a class="text-orange-500 dark:text-yellow-500" href="https://www.atws.ca/">Adroit Technologies</a>. All Rights Reserved.';
+
 const navBarLinks = [
-  { name: 'Home', url: '/' },
-  { name: 'Products', url: '/products' },
-  { name: 'Services', url: '/services' },
-  { name: 'Blog', url: '/blog' },
-  { name: 'Contact', url: '/contact' },
+	{ name: "Home", url: "/" },
+	{ name: "About Us", url: "/about" },
+	{ name: "Services", url: "/services" },
+	{ name: "Appointments", url: "#" },
+	{ name: "Resources", url: "#" },
+	{ name: "Contact Us", url: "/contact"}
 ];
 // An array of links for footer
 const footerLinks = [
-  {
-    section: 'Ecosystem',
-    links: [
-      { name: 'Documentation', url: '/welcome-to-docs/' },
-      { name: 'Tools & Equipment', url: '/products' },
-      { name: 'Construction Services', url: '/services' },
-    ],
-  },
-  {
-    section: 'Company',
-    links: [
-      { name: 'About us', url: '#' },
-      { name: 'Blog', url: '/blog' },
-      { name: 'Careers', url: '#' },
-      { name: 'Customers', url: '#' },
-    ],
-  },
+	{
+		section: "BrightPaws Vet",
+		links: [
+			{ name: "Home", url: "/" },
+			{ name: "About Us", url: "/about" },
+			{ name: "Services", url: "/services" },
+			{ name: "Appointments", url: "#" },
+			{ name: "Resources", url: "#" },
+			{ name: "Contact Us", url: "/contact"}
+		],
+	},
 ];
 // An object of links for social icons
 const socialLinks = {
-  facebook: 'https://www.facebook.com/',
-  x: 'https://twitter.com/',
-  github: 'https://github.com/mearashadowfax/ScrewFast',
-  google: 'https://www.google.com/',
-  slack: 'https://slack.com/',
+	facebook: "#",
+	x: "#",
 };
 
 export default {
-  navBarLinks,
-  footerLinks,
-  socialLinks,
+	siteName,
+	atwsFooter,
+	navBarLinks,
+	footerLinks,
+	socialLinks,
 };

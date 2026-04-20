@@ -1,10 +1,12 @@
 ---
+
 // Import necessary components
-import MainLayout from '@/layouts/MainLayout.astro';
-import MainSection from '@components/ui/blocks/MainSection.astro';
-import LeftSection from '@components/ui/blocks/LeftSection.astro';
-import RightSection from '@components/ui/blocks/RightSection.astro';
-import FeaturesStats from '@components/sections/features/FeaturesStats.astro';
+import MainLayout from "@/layouts/MainLayout.astro";
+import HeroSection from "@components/sections/landing/HeroSection.astro";
+import heroImage from "@images/hero-image.avif";   
+import LeftSection from "@components/ui/blocks/LeftSection.astro";
+import RightSection from "@components/ui/blocks/RightSection.astro";
+import FeaturesStats from "@components/sections/features/FeaturesStats.astro";
 
 // Import necessary images
 import blueprints from '@images/blueprints-image.avif';
@@ -36,10 +38,13 @@ interface Article {
 const articles: Article[] = [
   {
     isRightSection: true,
-    title: 'Delivering Expert Guidance',
+    title: "Preventive Care for Lifelong Health",
     subTitle:
-      'Embarking on a construction project can be overwhelming. With our professional consultation services, we guide you through every stage, ensuring you make informed decisions. Whether you are a DIY enthusiast or a skilled contractor, our experts are on hand to offer tailored advice on product selection, project scope, and compliance with local regulations.',
+      "Regular check-ups are the foundation of your pet’s health. At BrightPaws Vet, we provide comprehensive wellness exams, vaccinations, and early detection screenings to help prevent illness before it starts. Our goal is to keep your pets healthy, active, and thriving at every stage of life.",
     single: false,
+    btnExists: true,
+    btnTitle: "Book an Appointment",
+    btnURL: "/appointments",
     imgOne: blueprints,
     imgOneAlt: 'Blueprints and digital tablet with construction plans.',
     imgTwo: personWorking,
@@ -47,48 +52,58 @@ const articles: Article[] = [
   },
   {
     isRightSection: false,
-    title: 'Transforming Designs into Reality',
+    title: "Surgery & Emergency Care",
     subTitle:
-      'Our skilled craftsmen bring precision and excellence to every construction project. From minor installations to substantial structural work, ScrewFast offers reliable construction services to turn your plans into tangible outcomes. We ensure the highest standards of safety and workmanship, utilizing top-quality tools and materials from our extensive inventory.',
+      "When your pet needs urgent care, you can rely on our experienced team. We offer a range of surgical procedures and emergency services with a focus on safety, precision, and compassion. From routine surgeries to unexpected situations, we are here when it matters most.",
     img: beforeAfter,
-    imgAlt: 'Construction site before and after',
+    imgAlt: " ",
     btnExists: true,
-    btnTitle: 'Learn More',
-    btnURL: '#',
+    btnTitle: "Contact Us",
+    btnURL: "/contact",
   },
   {
     isRightSection: true,
-    title: 'Navigating Projects with Professional Oversight',
+    title: "Dental Care for Healthy Smiles",
     subTitle:
-      'Effective project management is at the heart of any successful build. ScrewFast provides thorough planning and robust management services that keep your project on time and within budget. Let us handle the complexities of workflow coordination, resource allocation, and stakeholder communication while you focus on your vision.',
+      "Dental health plays a vital role in your pet’s overall well-being. Our dental services include cleanings, examinations, and treatments designed to prevent discomfort and long-term health issues. A healthy smile helps your pet live a happier, more comfortable life.",
     single: false,
     imgOne: constructionWorkers,
-    imgOneAlt: 'Construction workers orchestrating a project',
+    imgOneAlt: " ",
     imgTwo: aerialView,
-    imgTwoAlt: 'Aerial view of managed construction',
+    imgTwoAlt: " ",
   },
   {
     isRightSection: false,
-    title: 'Ensuring Long-lasting Performance',
+        title: "Grooming & Boarding Services",
     subTitle:
-      "Our commitment to your project doesn't end at completion. ScrewFast offers ongoing maintenance and support services to ensure your construction's longevity and performance. From regular check-ups to emergency assistance, our responsive team is there to provide seamless support.",
+      "We provide gentle grooming services and safe, comfortable boarding for your pets while you’re away. Our team ensures your pets feel relaxed, cared for, and at home, whether they’re here for a quick groom or an extended stay.",
     img: usingTools,
-    imgAlt:
-      'Man in orange and black vest wearing white helmet holding yellow and black power tool',
+    imgAlt: " ",
+    btnExists: true,
+    btnTitle: "View Resources",
+    btnURL: "/resources#boarding-prep",
   },
   {
     isRightSection: true,
-    title: 'Crafting Bespoke Strategies for Unique Challenges',
+    title: "Nutrition & Wellness Guidance",
     subTitle:
-      'For our larger enterprise clients, ScrewFast offers custom solutions designed to meet specific industry challenges. By understanding your unique needs, we engineer tailored strategies aimed at optimizing your operations, enhancing efficiency, and driving your business forward.',
+      "Proper nutrition is key to a long and healthy life. We offer personalized guidance to help you choose the right diet and care routine for your pet’s specific needs. Whether you have a growing puppy or a senior pet, we’re here to support their wellness journey.",
     single: false,
     imgOne: progressBuilding,
-    imgOneAlt: 'In progress building structure',
+    imgOneAlt: " ",
     imgTwo: underConstruction,
-    imgTwoAlt: 'Brown and gray building under construction',
+    imgTwoAlt: " ",
     btnExists: true,
-    btnTitle: 'Read more',
-    btnURL: '#',
+    btnTitle: "Learn more",
+    btnURL: "/resources#nutrition",
+  },
+  {
+    isRightSection: false,
+    title: "Diagnostic & Laboratory Services",
+    subTitle:
+      "Our clinic is equipped with modern diagnostic tools to quickly and accurately assess your pet’s health. From bloodwork to imaging, we provide reliable results that help guide effective treatment plans and give you peace of mind.",
+      img: usingTools,
+      imgAlt: " "
   },
 ];
 
@@ -103,35 +118,31 @@ const ogTitle = 'Expert Consultation Services | ScrewFast';
   customDescription={metaDescription}
   customOgTitle={ogTitle}
   structuredData={{
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': 'https://screwfast.uk/services',
-    url: 'https://screwfast.uk/services',
-    name: 'Expert Consultation Services | ScrewFast',
-    description:
-      'Uniting expertise with your vision, ScrewFast provides exceptional service and comprehensive solutions in the hardware and construction industry, from consultation to project completion.',
-    isPartOf: {
-      '@type': 'WebSite',
-      url: 'https://screwfast.uk',
-      name: 'ScrewFast',
-      description:
-        'ScrewFast offers top-tier hardware tools and expert construction services to meet all your project needs.',
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE.url}/services`,
+    "url": `${SITE.url}/services`,
+    "name": `Veterinary Services | ${SITE.title}`,
+    "description": "BrightPaws Vet offers comprehensive veterinary services including preventive care, dental treatments, surgery, diagnostics, grooming, and boarding to support your pet’s health at every stage of life.",
+    "isPartOf": {
+        "@type": "WebSite",
+        "url": SITE.url,
+        "name": SITE.title,
+        "description": SITE.description,
     },
-    inLanguage: 'en-US',
+    "inLanguage": "en-CA"
   }}
 >
-  {
-    /* MainSection is the introductory section of the page, it also contains a CTA button */
-  }
-  <MainSection
-    title="Uniting Expertise with Your Vision"
-    subTitle="At ScrewFast, we take pride in providing comprehensive solutions and exceptional service in the hardware and construction industry. Our experienced team is dedicated to supporting your project from inception to completion with a range of specialized services."
-    btnExists={true}
-    btnTitle="Schedule a Consultation"
-    btnURL="#"
+  <HeroSection
+    title=`Complete Care for <span class="text-yellow-500 dark:text-yellow-400">Every Stage of Your Pet’s Life</span>`
+    subTitle="From preventive check-ups and dental care to surgery, diagnostics, grooming, and boarding, BrightPaws Vet offers compassionate, full-service care to support your pet’s health, comfort, and well-being."
+    withReview={false}
+    src={heroImage}
+    alt=" "
   />
+
   {
-    /* RightSection and LeftSection contain details about various services along with pertinent imagery.
+  /*RightSection and LeftSection contain details about various services along with pertinent imagery.
   They alternate for variety in design.
   The 'btnExists' property is used to toggle the display of a button in these sections.
   When btnExists={true}, a button is displayed.
@@ -170,22 +181,22 @@ const ogTitle = 'Expert Consultation Services | ScrewFast';
   }
   {/* FeaturesStats section showcases essential stats valuable to users */}
   <FeaturesStats
-    title="By the Numbers"
-    subTitle="Our commitment to quality and reliability is evident in every project we undertake. At ScrewFast, we are dedicated to delivering industry-leading services that ensure your construction projects are built to last."
+    title="Trusted Care You Can Count On"
+    subTitle="At BrightPaws Vet, our commitment to compassionate care and professional excellence is reflected in the trust our clients place in us every day. We’re proud to support pets and their families with reliable, high-quality veterinary services."
     mainStatTitle="96%"
-    mainStatSubTitle="of our clients rate their experience with ScrewFast as exceptional"
+    mainStatSubTitle="of pet owners rate their experience with BrightPaws Vet as excellent"
     stats={[
       {
-        stat: '99.8%',
-        description: 'project completion rate',
+        stat: "5,000+",
+        description: "pets cared for each year",
       },
       {
-        stat: '5,000+',
-        description: 'successful installations',
+        stat: "10+",
+        description: "years of veterinary experience",
       },
       {
-        stat: '85%',
-        description: 'client growth year-over-year',
+        stat: "24/7",
+        description: "emergency support availability",
       },
     ]}
   />

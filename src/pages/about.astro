@@ -1,0 +1,85 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import HeroSection from "@components/sections/landing/HeroSection.astro";
+import heroImage from "@images/hero-image.avif";   
+
+import MainSectionAlt from "@/components/ui/blocks/MainSectionAlt.astro";
+import FeaturesGeneral from "@/components/sections/features/FeaturesGeneral.astro";
+import { SITE } from "@data/constants";
+
+const pageTitle: string = `About | ${SITE.title}`;
+---
+<MainLayout
+  title={pageTitle}
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE.url}/about`,
+    "url": `${SITE.url}/about`,
+    "name": `About | ${SITE.title}`,
+    "description": "Learn more about BrightPaws Vet, our experienced team, and our commitment to providing compassionate, high-quality veterinary care for pets and their families.",
+    "isPartOf": {
+        "@type": "WebSite",
+        "url": SITE.url,
+        "name": SITE.title,
+        "description": SITE.description,
+    },
+    "inLanguage": "en-CA"
+  }}
+>
+    <HeroSection
+        title=`Your Trusted <span
+            class="text-yellow-500 dark:text-yellow-400">Veterinary Team</span>`
+        subTitle="At BrightPaws Vet, we’re dedicated to providing compassionate, high-quality care for every pet that walks through our doors. Our team combines experience, modern veterinary practices, and a genuine love for animals to ensure your pets live long, healthy, and happy lives."
+        withReview={false}
+        src={heroImage}
+        alt=" "
+    />
+    <MainSectionAlt
+        content={
+            [
+                `At <span class="font-bold">BrightPaws Vet</span>, we believe that pets are family. That’s why we’ve built our clinic around a simple mission: to deliver exceptional veterinary care in a welcoming and supportive environment.`,
+                `From routine wellness exams to more advanced treatments, our goal is to make every visit as comfortable and stress-free as possible—for both pets and their owners. We take the time to listen, answer questions, and create personalized care plans tailored to each animal’s unique needs.`,
+                `Our clinic is equipped with modern diagnostic tools and treatment options, allowing us to provide reliable, up-to-date care you can trust. Whether it’s a first visit for a new puppy or ongoing care for a senior pet, we’re here every step of the way.`,
+            ]}
+    />
+    <FeaturesGeneral
+            title=`Why Choose BrightPaws Vet`
+            subTitle=`At BrightPaws Vet, we’re committed to providing exceptional care for both pets and their owners. Our approach combines compassion, experience, and modern veterinary practices to ensure every visit is comfortable, informative, and focused on your pet’s well-being.`
+            features={
+                [
+                    {
+                        heading: "Compassionate Care",
+                        content: "We treat every pet with kindness, patience, and respect, ensuring they feel safe and comfortable during every visit.",
+                        svg: "heartECG",
+                    },
+                    {
+                        heading: "Experienced Team",
+                        content: "Our veterinarians and support staff bring years of knowledge and a passion for animal health to everything they do.",
+                        svg: "groups",
+                    },
+                    {
+                        heading: "Modern Approach",
+                        content: "We use current veterinary practices and technology to provide accurate diagnoses and effective treatments.",
+                        svg: "dashboardOrange",
+                    },
+                    {
+                        heading: "Client-Focused Service",
+                        content: "We believe in clear communication and building lasting relationships with pet owners based on trust and transparency.",
+                        svg: "checkCircleOrange",
+                    },
+                ]
+            }
+    />
+    <MainSectionAlt
+        title=`Your pet deserves the best care.`
+        content={[
+            `Learn more about our services or schedule an appointment with <span class="font-bold">BrightPaws Vet</span> today.`,
+        ]}
+        primaryBtnTitle="View Services"
+        primaryBtnURL="/services"
+        secondaryBtnTitle="Book an Appointment"
+        secondaryBtnURL="/appointments"
+    />
+
+</MainLayout>
