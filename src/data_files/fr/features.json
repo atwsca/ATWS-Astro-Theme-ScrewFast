@@ -1,22 +1,22 @@
 [
-  {
-    "heading": "Soins préventifs",
-    "content": "Préservez la bonne santé de vos animaux de compagnie grâce à des examens réguliers, des vaccinations et des bilans de santé.",
-    "svg": "stethoscope"
-  },
-  {
-    "heading": "Chirurgie et soins d'urgence",
-    "content": "Des vétérinaires qualifiés et une assistance d'urgence 24h/24 et 7j/7 pour les situations imprévues.",
-    "svg": "heartECG"
-  },
-  {
-    "heading": "Soins dentaires",
-    "content": "Des services dentaires complets pour préserver la santé bucco-dentaire de votre animal.",
-    "svg": "tooth"
-  },
-  {
-    "heading": "Toilettage et pension",
-    "content": "Des services de toilettage confortables et un hébergement sûr et affectueux pour vos animaux de compagnie pendant votre absence.",
-    "svg": "grooming"
-  }
+	{
+		"heading": "Soins préventifs",
+		"content": "Préservez la bonne santé de vos animaux de compagnie grâce à des examens réguliers, des vaccinations et des bilans de santé.",
+		"svg": "stethoscope"
+	},
+	{
+		"heading": "Chirurgie et soins d'urgence",
+		"content": "Des vétérinaires qualifiés et une assistance d'urgence 24h/24 et 7j/7 pour les situations imprévues.",
+		"svg": "heartECG"
+	},
+	{
+		"heading": "Soins dentaires",
+		"content": "Des services dentaires complets pour préserver la santé bucco-dentaire de votre animal.",
+		"svg": "tooth"
+	},
+	{
+		"heading": "Toilettage et pension",
+		"content": "Des services de toilettage confortables et un hébergement sûr et affectueux pour vos animaux de compagnie pendant votre absence.",
+		"svg": "grooming"
+	}
 ]

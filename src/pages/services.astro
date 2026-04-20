@@ -1,12 +1,11 @@
 ---
-
 // Import necessary components
-import MainLayout from "@/layouts/MainLayout.astro";
-import HeroSection from "@components/sections/landing/HeroSection.astro";
-import heroImage from "@images/hero-image.avif";   
-import LeftSection from "@components/ui/blocks/LeftSection.astro";
-import RightSection from "@components/ui/blocks/RightSection.astro";
-import FeaturesStats from "@components/sections/features/FeaturesStats.astro";
+import MainLayout from '@/layouts/MainLayout.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import heroImage from '@images/hero-image.avif';
+import LeftSection from '@components/ui/blocks/LeftSection.astro';
+import RightSection from '@components/ui/blocks/RightSection.astro';
+import FeaturesStats from '@components/sections/features/FeaturesStats.astro';
 
 // Import necessary images
 import blueprints from '@images/blueprints-image.avif';
@@ -20,129 +19,130 @@ import underConstruction from '@images/under-construction.avif';
 import { SITE } from '@data/constants';
 
 interface Article {
-  isRightSection: boolean;
-  title: string;
-  subTitle: string;
-  btnExists?: boolean;
-  btnTitle?: string;
-  btnURL?: string;
-  single?: boolean;
-  img?: any;
-  imgAlt?: string;
-  imgOne?: any;
-  imgOneAlt?: string;
-  imgTwo?: any;
-  imgTwoAlt?: string;
+	isRightSection: boolean;
+	title: string;
+	subTitle: string;
+	btnExists?: boolean;
+	btnTitle?: string;
+	btnURL?: string;
+	single?: boolean;
+	img?: any;
+	imgAlt?: string;
+	imgOne?: any;
+	imgOneAlt?: string;
+	imgTwo?: any;
+	imgTwoAlt?: string;
 }
 
 const articles: Article[] = [
-  {
-    isRightSection: true,
-    title: "Preventive Care for Lifelong Health",
-    subTitle:
-      "Regular check-ups are the foundation of your pet’s health. At BrightPaws Vet, we provide comprehensive wellness exams, vaccinations, and early detection screenings to help prevent illness before it starts. Our goal is to keep your pets healthy, active, and thriving at every stage of life.",
-    single: false,
-    btnExists: true,
-    btnTitle: "Book an Appointment",
-    btnURL: "/appointments",
-    imgOne: blueprints,
-    imgOneAlt: 'Blueprints and digital tablet with construction plans.',
-    imgTwo: personWorking,
-    imgTwoAlt: 'Person working in the office',
-  },
-  {
-    isRightSection: false,
-    title: "Surgery & Emergency Care",
-    subTitle:
-      "When your pet needs urgent care, you can rely on our experienced team. We offer a range of surgical procedures and emergency services with a focus on safety, precision, and compassion. From routine surgeries to unexpected situations, we are here when it matters most.",
-    img: beforeAfter,
-    imgAlt: " ",
-    btnExists: true,
-    btnTitle: "Contact Us",
-    btnURL: "/contact",
-  },
-  {
-    isRightSection: true,
-    title: "Dental Care for Healthy Smiles",
-    subTitle:
-      "Dental health plays a vital role in your pet’s overall well-being. Our dental services include cleanings, examinations, and treatments designed to prevent discomfort and long-term health issues. A healthy smile helps your pet live a happier, more comfortable life.",
-    single: false,
-    imgOne: constructionWorkers,
-    imgOneAlt: " ",
-    imgTwo: aerialView,
-    imgTwoAlt: " ",
-  },
-  {
-    isRightSection: false,
-        title: "Grooming & Boarding Services",
-    subTitle:
-      "We provide gentle grooming services and safe, comfortable boarding for your pets while you’re away. Our team ensures your pets feel relaxed, cared for, and at home, whether they’re here for a quick groom or an extended stay.",
-    img: usingTools,
-    imgAlt: " ",
-    btnExists: true,
-    btnTitle: "View Resources",
-    btnURL: "/resources#boarding-prep",
-  },
-  {
-    isRightSection: true,
-    title: "Nutrition & Wellness Guidance",
-    subTitle:
-      "Proper nutrition is key to a long and healthy life. We offer personalized guidance to help you choose the right diet and care routine for your pet’s specific needs. Whether you have a growing puppy or a senior pet, we’re here to support their wellness journey.",
-    single: false,
-    imgOne: progressBuilding,
-    imgOneAlt: " ",
-    imgTwo: underConstruction,
-    imgTwoAlt: " ",
-    btnExists: true,
-    btnTitle: "Learn more",
-    btnURL: "/resources#nutrition",
-  },
-  {
-    isRightSection: false,
-    title: "Diagnostic & Laboratory Services",
-    subTitle:
-      "Our clinic is equipped with modern diagnostic tools to quickly and accurately assess your pet’s health. From bloodwork to imaging, we provide reliable results that help guide effective treatment plans and give you peace of mind.",
-      img: usingTools,
-      imgAlt: " "
-  },
+	{
+		isRightSection: true,
+		title: 'Preventive Care for Lifelong Health',
+		subTitle:
+			'Regular check-ups are the foundation of your pet’s health. At BrightPaws Vet, we provide comprehensive wellness exams, vaccinations, and early detection screenings to help prevent illness before it starts. Our goal is to keep your pets healthy, active, and thriving at every stage of life.',
+		single: false,
+		btnExists: true,
+		btnTitle: 'Book an Appointment',
+		btnURL: '/appointments',
+		imgOne: blueprints,
+		imgOneAlt: 'Blueprints and digital tablet with construction plans.',
+		imgTwo: personWorking,
+		imgTwoAlt: 'Person working in the office',
+	},
+	{
+		isRightSection: false,
+		title: 'Surgery & Emergency Care',
+		subTitle:
+			'When your pet needs urgent care, you can rely on our experienced team. We offer a range of surgical procedures and emergency services with a focus on safety, precision, and compassion. From routine surgeries to unexpected situations, we are here when it matters most.',
+		img: beforeAfter,
+		imgAlt: ' ',
+		btnExists: true,
+		btnTitle: 'Contact Us',
+		btnURL: '/contact',
+	},
+	{
+		isRightSection: true,
+		title: 'Dental Care for Healthy Smiles',
+		subTitle:
+			'Dental health plays a vital role in your pet’s overall well-being. Our dental services include cleanings, examinations, and treatments designed to prevent discomfort and long-term health issues. A healthy smile helps your pet live a happier, more comfortable life.',
+		single: false,
+		imgOne: constructionWorkers,
+		imgOneAlt: ' ',
+		imgTwo: aerialView,
+		imgTwoAlt: ' ',
+	},
+	{
+		isRightSection: false,
+		title: 'Grooming & Boarding Services',
+		subTitle:
+			'We provide gentle grooming services and safe, comfortable boarding for your pets while you’re away. Our team ensures your pets feel relaxed, cared for, and at home, whether they’re here for a quick groom or an extended stay.',
+		img: usingTools,
+		imgAlt: ' ',
+		btnExists: true,
+		btnTitle: 'View Resources',
+		btnURL: '/resources#boarding-prep',
+	},
+	{
+		isRightSection: true,
+		title: 'Nutrition & Wellness Guidance',
+		subTitle:
+			'Proper nutrition is key to a long and healthy life. We offer personalized guidance to help you choose the right diet and care routine for your pet’s specific needs. Whether you have a growing puppy or a senior pet, we’re here to support their wellness journey.',
+		single: false,
+		imgOne: progressBuilding,
+		imgOneAlt: ' ',
+		imgTwo: underConstruction,
+		imgTwoAlt: ' ',
+		btnExists: true,
+		btnTitle: 'Learn more',
+		btnURL: '/resources#nutrition',
+	},
+	{
+		isRightSection: false,
+		title: 'Diagnostic & Laboratory Services',
+		subTitle:
+			'Our clinic is equipped with modern diagnostic tools to quickly and accurately assess your pet’s health. From bloodwork to imaging, we provide reliable results that help guide effective treatment plans and give you peace of mind.',
+		img: usingTools,
+		imgAlt: ' ',
+	},
 ];
 
 const pageTitle: string = `Services | ${SITE.title}`;
 const metaDescription =
-  'Uniting expertise with your vision, ScrewFast provides exceptional service and comprehensive solutions in the hardware and construction industry, from consultation to project completion.';
+	'Uniting expertise with your vision, ScrewFast provides exceptional service and comprehensive solutions in the hardware and construction industry, from consultation to project completion.';
 const ogTitle = 'Expert Consultation Services | ScrewFast';
 ---
 
 <MainLayout
-  title={pageTitle}
-  customDescription={metaDescription}
-  customOgTitle={ogTitle}
-  structuredData={{
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${SITE.url}/services`,
-    "url": `${SITE.url}/services`,
-    "name": `Veterinary Services | ${SITE.title}`,
-    "description": "BrightPaws Vet offers comprehensive veterinary services including preventive care, dental treatments, surgery, diagnostics, grooming, and boarding to support your pet’s health at every stage of life.",
-    "isPartOf": {
-        "@type": "WebSite",
-        "url": SITE.url,
-        "name": SITE.title,
-        "description": SITE.description,
-    },
-    "inLanguage": "en-CA"
-  }}
+	title={pageTitle}
+	customDescription={metaDescription}
+	customOgTitle={ogTitle}
+	structuredData={{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		'@id': `${SITE.url}/services`,
+		url: `${SITE.url}/services`,
+		name: `Veterinary Services | ${SITE.title}`,
+		description:
+			'BrightPaws Vet offers comprehensive veterinary services including preventive care, dental treatments, surgery, diagnostics, grooming, and boarding to support your pet’s health at every stage of life.',
+		isPartOf: {
+			'@type': 'WebSite',
+			url: SITE.url,
+			name: SITE.title,
+			description: SITE.description,
+		},
+		inLanguage: 'en-CA',
+	}}
 >
-  <HeroSection
-    title=`Complete Care for <span class="text-yellow-500 dark:text-yellow-400">Every Stage of Your Pet’s Life</span>`
-    subTitle="From preventive check-ups and dental care to surgery, diagnostics, grooming, and boarding, BrightPaws Vet offers compassionate, full-service care to support your pet’s health, comfort, and well-being."
-    withReview={false}
-    src={heroImage}
-    alt=" "
-  />
+	<HeroSection
+		title=`Complete Care for <span class="text-yellow-500 dark:text-yellow-400">Every Stage of Your Pet’s Life</span>`
+		subTitle="From preventive check-ups and dental care to surgery, diagnostics, grooming, and boarding, BrightPaws Vet offers compassionate, full-service care to support your pet’s health, comfort, and well-being."
+		withReview={false}
+		src={heroImage}
+		alt=" "
+	/>
 
-  {
-  /*RightSection and LeftSection contain details about various services along with pertinent imagery.
+	{
+		/*RightSection and LeftSection contain details about various services along with pertinent imagery.
   They alternate for variety in design.
   The 'btnExists' property is used to toggle the display of a button in these sections.
   When btnExists={true}, a button is displayed.
@@ -150,54 +150,54 @@ const ogTitle = 'Expert Consultation Services | ScrewFast';
   RightSection can also conditionally render one or two images based on the 'single' property.
   If 'single' is true, it displays one image, otherwise it displays two.
   */
-  }
-  {
-    articles.map(article => {
-      return article.isRightSection ? (
-        <RightSection
-          title={article.title}
-          subTitle={article.subTitle}
-          single={article.single}
-          imgOne={article.imgOne}
-          imgOneAlt={article.imgOneAlt}
-          imgTwo={article.imgTwo}
-          imgTwoAlt={article.imgTwoAlt}
-          btnExists={article.btnExists}
-          btnTitle={article.btnTitle}
-          btnURL={article.btnURL}
-        />
-      ) : (
-        <LeftSection
-          title={article.title}
-          subTitle={article.subTitle}
-          img={article.img}
-          imgAlt={article.imgAlt}
-          btnExists={article.btnExists}
-          btnTitle={article.btnTitle}
-          btnURL={article.btnURL}
-        />
-      );
-    })
-  }
-  {/* FeaturesStats section showcases essential stats valuable to users */}
-  <FeaturesStats
-    title="Trusted Care You Can Count On"
-    subTitle="At BrightPaws Vet, our commitment to compassionate care and professional excellence is reflected in the trust our clients place in us every day. We’re proud to support pets and their families with reliable, high-quality veterinary services."
-    mainStatTitle="96%"
-    mainStatSubTitle="of pet owners rate their experience with BrightPaws Vet as excellent"
-    stats={[
-      {
-        stat: "5,000+",
-        description: "pets cared for each year",
-      },
-      {
-        stat: "10+",
-        description: "years of veterinary experience",
-      },
-      {
-        stat: "24/7",
-        description: "emergency support availability",
-      },
-    ]}
-  />
+	}
+	{
+		articles.map(article => {
+			return article.isRightSection ? (
+				<RightSection
+					title={article.title}
+					subTitle={article.subTitle}
+					single={article.single}
+					imgOne={article.imgOne}
+					imgOneAlt={article.imgOneAlt}
+					imgTwo={article.imgTwo}
+					imgTwoAlt={article.imgTwoAlt}
+					btnExists={article.btnExists}
+					btnTitle={article.btnTitle}
+					btnURL={article.btnURL}
+				/>
+			) : (
+				<LeftSection
+					title={article.title}
+					subTitle={article.subTitle}
+					img={article.img}
+					imgAlt={article.imgAlt}
+					btnExists={article.btnExists}
+					btnTitle={article.btnTitle}
+					btnURL={article.btnURL}
+				/>
+			);
+		})
+	}
+	{/* FeaturesStats section showcases essential stats valuable to users */}
+	<FeaturesStats
+		title="Trusted Care You Can Count On"
+		subTitle="At BrightPaws Vet, our commitment to compassionate care and professional excellence is reflected in the trust our clients place in us every day. We’re proud to support pets and their families with reliable, high-quality veterinary services."
+		mainStatTitle="96%"
+		mainStatSubTitle="of pet owners rate their experience with BrightPaws Vet as excellent"
+		stats={[
+			{
+				stat: '5,000+',
+				description: 'pets cared for each year',
+			},
+			{
+				stat: '10+',
+				description: 'years of veterinary experience',
+			},
+			{
+				stat: '24/7',
+				description: 'emergency support availability',
+			},
+		]}
+	/>
 </MainLayout>

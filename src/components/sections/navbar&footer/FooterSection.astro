@@ -13,82 +13,94 @@ const strings = Astro.currentLocale === 'fr' ? frStrings : enStrings;
 
 // Define the variables that will be used in this component
 const sectionThreeTitle: string =
-  Astro.currentLocale === 'fr' ? 'Rester à jour' : 'Stay up to date';
+	Astro.currentLocale === 'fr' ? 'Rester à jour' : 'Stay up to date';
 const sectionThreeContent: string =
-  Astro.currentLocale === 'fr'
-    ? 'Restez informé des derniers outils et des offres exclusives.'
-    : 'Stay updated with the latest tools and exclusive deals.';
+	Astro.currentLocale === 'fr'
+		? 'Restez informé des derniers outils et des offres exclusives.'
+		: 'Stay updated with the latest tools and exclusive deals.';
 const crafted: string =
-  Astro.currentLocale === 'fr' ? 'Fabriqué par' : 'Crafted by';
+	Astro.currentLocale === 'fr' ? 'Fabriqué par' : 'Crafted by';
 ---
 
 <footer class="w-full bg-neutral-300 dark:bg-neutral-900">
-  <div
-    class="mx-auto w-full max-w-[85rem] px-4 py-10 sm:px-6 lg:px-16 lg:pt-20 2xl:max-w-(--breakpoint-2xl)"
-  >
-    <div class="grid grid-cols-2 gap-6 md:grid-cols-4 lg:grid-cols-5">
-      <div class="col-span-full justify-center flex lg:col-span-1" style="flex-direction: column; align-items: center; gap: 0.15rem;">
-        <!-- Brand Logo -->
-        <BrandLogo class="h-auto w-32" />
-        <h1 class="font-bold text-orange-500 dark:text-orange-500 text-3xl text-center">{strings.siteName}</h1>
-      </div>
-      {/* An array of links for Product and Company sections */}
-      {
-        strings.footerLinks.map((section) => (
-          <div class="col-span-1" style="grid-column: 2 / -1; justify-self: end;">
-            <div class="flex" style="flex-direction: column;">
-            <h3 class="font-bold text-neutral-800 dark:text-neutral-200 text-2xl">
-              {section.section}
-            </h3>
-            <ul class="mt-3 flex gap-7">
-              {section.links.map((link, index) => (
-                <li>
-                  <a
-                    href={link.url}
-                    class="inline-flex gap-x-2 rounded-lg text-neutral-600 ring-zinc-500 outline-hidden transition duration-300 hover:text-neutral-500 focus-visible:ring-3 dark:text-neutral-400 dark:ring-zinc-200 dark:hover:text-neutral-300 dark:focus:outline-hidden"
-                  >
-                    {link.name}
-                  </a>
-                  {section.section === 'Company' && index === 2 ? (
-                    <span class="ms-1 inline rounded-lg bg-orange-500 px-2 py-1 text-xs font-bold text-neutral-50">
-                      We're hiring!
-                    </span>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-            </div>
-          </div>
-        ))
-      }
-    </div>
+	<div
+		class="mx-auto w-full max-w-[85rem] px-4 py-10 sm:px-6 lg:px-16 lg:pt-20 2xl:max-w-(--breakpoint-2xl)"
+	>
+		<div class="grid grid-cols-2 gap-6 md:grid-cols-4 lg:grid-cols-5">
+			<div
+				class="col-span-full flex justify-center lg:col-span-1"
+				style="flex-direction: column; align-items: center; gap: 0.15rem;"
+			>
+				<!-- Brand Logo -->
+				<BrandLogo class="h-auto w-32" />
+				<h1
+					class="text-center text-3xl font-bold text-orange-500 dark:text-orange-500"
+				>
+					{strings.siteName}
+				</h1>
+			</div>
+			{/* An array of links for Product and Company sections */}
+			{
+				strings.footerLinks.map(section => (
+					<div
+						class="col-span-1"
+						style="grid-column: 2 / -1; justify-self: end;"
+					>
+						<div class="flex" style="flex-direction: column;">
+							<h3 class="text-2xl font-bold text-neutral-800 dark:text-neutral-200">
+								{section.section}
+							</h3>
+							<ul class="mt-3 flex gap-7">
+								{section.links.map((link, index) => (
+									<li>
+										<a
+											href={link.url}
+											class="inline-flex gap-x-2 rounded-lg text-neutral-600 ring-zinc-500 outline-hidden transition duration-300 hover:text-neutral-500 focus-visible:ring-3 dark:text-neutral-400 dark:ring-zinc-200 dark:hover:text-neutral-300 dark:focus:outline-hidden"
+										>
+											{link.name}
+										</a>
+										{section.section === 'Company' &&
+										index === 2 ? (
+											<span class="ms-1 inline rounded-lg bg-orange-500 px-2 py-1 text-xs font-bold text-neutral-50">
+												We're hiring!
+											</span>
+										) : null}
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				))
+			}
+		</div>
 
-    <div
-      class="mt-9 grid gap-y-2 sm:mt-12 sm:flex sm:items-center sm:justify-between sm:gap-y-0"
-    >
-      <div class="flex items-center justify-between">
-        <p class="text-sm text-neutral-600 dark:text-neutral-400">
-          © <span id="current-year"></span> {strings.siteName}.<br />
-          <Fragment set:html={strings.atwsFooter} />
-        </p>
-      </div>
+		<div
+			class="mt-9 grid gap-y-2 sm:mt-12 sm:flex sm:items-center sm:justify-between sm:gap-y-0"
+		>
+			<div class="flex items-center justify-between">
+				<p class="text-sm text-neutral-600 dark:text-neutral-400">
+					© <span id="current-year"></span>
+					{strings.siteName}.<br />
+					<Fragment set:html={strings.atwsFooter} />
+				</p>
+			</div>
 
-      {/* Social Brands */}
-      <div>
-        <FooterSocialLink url={strings.socialLinks.facebook}
-          ><Icon name="facebookFooter" />
-        </FooterSocialLink>
+			{/* Social Brands */}
+			<div>
+				<FooterSocialLink url={strings.socialLinks.facebook}
+					><Icon name="facebookFooter" />
+				</FooterSocialLink>
 
-        <FooterSocialLink url={strings.socialLinks.x}
-          ><Icon name="xFooter" /></FooterSocialLink
-        >
-      </div>
-    </div>
+				<FooterSocialLink url={strings.socialLinks.x}
+					><Icon name="xFooter" /></FooterSocialLink
+				>
+			</div>
+		</div>
 
-    <script>
-      const year = new Date().getFullYear();
-      const element = document.getElementById('current-year');
-      element!.innerText = year.toString();
-    </script>
-  </div>
+		<script>
+			const year = new Date().getFullYear();
+			const element = document.getElementById('current-year');
+			element!.innerText = year.toString();
+		</script>
+	</div>
 </footer>

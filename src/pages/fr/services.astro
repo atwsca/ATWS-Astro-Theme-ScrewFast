@@ -1,14 +1,14 @@
 ---
 // Import necessary components
-import MainLayout from "@/layouts/MainLayout.astro";
-import HeroSection from "@components/sections/landing/HeroSection.astro";
-import heroImage from "@images/hero-image.avif";  
-import MainSection from "@components/ui/blocks/MainSection.astro";
-import LeftSection from "@components/ui/blocks/LeftSection.astro";
-import RightSection from "@components/ui/blocks/RightSection.astro";
-import FeaturesStats from "@components/sections/features/FeaturesStats.astro";
+import MainLayout from '@/layouts/MainLayout.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import heroImage from '@images/hero-image.avif';
+import MainSection from '@components/ui/blocks/MainSection.astro';
+import LeftSection from '@components/ui/blocks/LeftSection.astro';
+import RightSection from '@components/ui/blocks/RightSection.astro';
+import FeaturesStats from '@components/sections/features/FeaturesStats.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { SITE } from "@data/constants";
+import { SITE } from '@data/constants';
 
 // Import necessary images
 import blueprints from '@images/blueprints-image.avif';
@@ -21,124 +21,125 @@ import progressBuilding from '@images/progress-building.avif';
 import underConstruction from '@images/under-construction.avif';
 
 interface Article {
-  isRightSection: boolean;
-  title: string;
-  subTitle: string;
-  btnExists?: boolean;
-  btnTitle?: string;
-  btnURL?: string;
-  single?: boolean;
-  img?: any;
-  imgAlt?: string;
-  imgOne?: any;
-  imgOneAlt?: string;
-  imgTwo?: any;
-  imgTwoAlt?: string;
+	isRightSection: boolean;
+	title: string;
+	subTitle: string;
+	btnExists?: boolean;
+	btnTitle?: string;
+	btnURL?: string;
+	single?: boolean;
+	img?: any;
+	imgAlt?: string;
+	imgOne?: any;
+	imgOneAlt?: string;
+	imgTwo?: any;
+	imgTwoAlt?: string;
 }
 
 const articles: Article[] = [
-  {
-    isRightSection: true,
-    title: "Des soins préventifs pour une vie en santé",
-    subTitle:
-      "Les examens réguliers sont la base de la santé de votre animal. Chez Vétérinaire BrightPaws, nous offrons des bilans complets, des vaccinations et des dépistages précoces afin de prévenir les maladies avant qu’elles n’apparaissent. Notre objectif est de garder vos animaux en santé, actifs et épanouis à chaque étape de leur vie.",
-    single: false,
-    btnExists: true,
-    btnTitle: "Prendre rendez-vous",
-    btnURL: "/appointments",
-    imgOne: blueprints,
-    imgOneAlt: "Blueprints and digital tablet with construction plans.",
-    imgTwo: personWorking,
-    imgTwoAlt: "Person working in the office",
-  },
-  {
-    isRightSection: false,
-    title: "Chirurgie et soins d’urgence",
-    subTitle:
-      "Lorsque votre animal a besoin de soins urgents, vous pouvez compter sur notre équipe expérimentée. Nous proposons une gamme de services chirurgicaux et de soins d’urgence axés sur la sécurité, la précision et la compassion. Des interventions de routine aux situations imprévues, nous sommes là quand cela compte le plus.",
-    img: beforeAfter,
-    imgAlt: " ",
-    btnExists: true,
-    btnTitle: "Nous contacter",
-    btnURL: "/contact",
-  },
-  {
-    isRightSection: true,
-    title: "Soins dentaires pour un sourire en santé",
-    subTitle:
-      "La santé bucco-dentaire joue un rôle essentiel dans le bien-être global de votre animal. Nos services dentaires comprennent le nettoyage, les examens et les traitements visant à prévenir l’inconfort et les problèmes à long terme. Un sourire en santé aide votre animal à vivre une vie plus heureuse et confortable.",
-    single: false,
-    imgOne: constructionWorkers,
-    imgOneAlt: " ",
-    imgTwo: aerialView,
-    imgTwoAlt: " ",
-  },
-  {
-    isRightSection: false,
-    title: "Toilettage et pension",
-    subTitle:
-      "Nous offrons des services de toilettage en douceur ainsi qu’un hébergement sûr et confortable pour vos animaux pendant votre absence. Notre équipe veille à ce que vos animaux se sentent détendus, bien soignés et comme à la maison, que ce soit pour un toilettage rapide ou un séjour prolongé.",
-    img: usingTools,
-    imgAlt: " ",
-    btnExists: true,
-    btnTitle: "Voir les ressources",
-    btnURL: "/resources#boarding-prep",
-  },
-  {
-    isRightSection: true,
-    title: "Nutrition et bien-être",
-    subTitle:
-      "Une bonne alimentation est essentielle à une vie longue et en santé. Nous offrons des conseils personnalisés pour vous aider à choisir le bon régime et les soins adaptés aux besoins de votre animal. Que vous ayez un jeune chiot ou un animal âgé, nous sommes là pour accompagner son bien-être.",
-    single: false,
-    imgOne: progressBuilding,
-    imgOneAlt: " ",
-    imgTwo: underConstruction,
-    imgTwoAlt: " ",
-    btnExists: true,
-    btnTitle: "En savoir plus",
-    btnURL: "/resources#nutrition",
-  },
-  {
-    isRightSection: false,
-    title: "Services de diagnostic et de laboratoire",
-    subTitle:
-      "Notre clinique est équipée d’outils de diagnostic modernes pour évaluer rapidement et précisément la santé de votre animal. Des analyses sanguines à l’imagerie, nous fournissons des résultats fiables qui orientent des plans de traitement efficaces et vous offrent une tranquillité d’esprit.",
-    img: usingTools,
-    imgAlt: " ",
-  },
+	{
+		isRightSection: true,
+		title: 'Des soins préventifs pour une vie en santé',
+		subTitle:
+			'Les examens réguliers sont la base de la santé de votre animal. Chez Vétérinaire BrightPaws, nous offrons des bilans complets, des vaccinations et des dépistages précoces afin de prévenir les maladies avant qu’elles n’apparaissent. Notre objectif est de garder vos animaux en santé, actifs et épanouis à chaque étape de leur vie.',
+		single: false,
+		btnExists: true,
+		btnTitle: 'Prendre rendez-vous',
+		btnURL: '/appointments',
+		imgOne: blueprints,
+		imgOneAlt: 'Blueprints and digital tablet with construction plans.',
+		imgTwo: personWorking,
+		imgTwoAlt: 'Person working in the office',
+	},
+	{
+		isRightSection: false,
+		title: 'Chirurgie et soins d’urgence',
+		subTitle:
+			'Lorsque votre animal a besoin de soins urgents, vous pouvez compter sur notre équipe expérimentée. Nous proposons une gamme de services chirurgicaux et de soins d’urgence axés sur la sécurité, la précision et la compassion. Des interventions de routine aux situations imprévues, nous sommes là quand cela compte le plus.',
+		img: beforeAfter,
+		imgAlt: ' ',
+		btnExists: true,
+		btnTitle: 'Nous contacter',
+		btnURL: '/contact',
+	},
+	{
+		isRightSection: true,
+		title: 'Soins dentaires pour un sourire en santé',
+		subTitle:
+			'La santé bucco-dentaire joue un rôle essentiel dans le bien-être global de votre animal. Nos services dentaires comprennent le nettoyage, les examens et les traitements visant à prévenir l’inconfort et les problèmes à long terme. Un sourire en santé aide votre animal à vivre une vie plus heureuse et confortable.',
+		single: false,
+		imgOne: constructionWorkers,
+		imgOneAlt: ' ',
+		imgTwo: aerialView,
+		imgTwoAlt: ' ',
+	},
+	{
+		isRightSection: false,
+		title: 'Toilettage et pension',
+		subTitle:
+			'Nous offrons des services de toilettage en douceur ainsi qu’un hébergement sûr et confortable pour vos animaux pendant votre absence. Notre équipe veille à ce que vos animaux se sentent détendus, bien soignés et comme à la maison, que ce soit pour un toilettage rapide ou un séjour prolongé.',
+		img: usingTools,
+		imgAlt: ' ',
+		btnExists: true,
+		btnTitle: 'Voir les ressources',
+		btnURL: '/resources#boarding-prep',
+	},
+	{
+		isRightSection: true,
+		title: 'Nutrition et bien-être',
+		subTitle:
+			'Une bonne alimentation est essentielle à une vie longue et en santé. Nous offrons des conseils personnalisés pour vous aider à choisir le bon régime et les soins adaptés aux besoins de votre animal. Que vous ayez un jeune chiot ou un animal âgé, nous sommes là pour accompagner son bien-être.',
+		single: false,
+		imgOne: progressBuilding,
+		imgOneAlt: ' ',
+		imgTwo: underConstruction,
+		imgTwoAlt: ' ',
+		btnExists: true,
+		btnTitle: 'En savoir plus',
+		btnURL: '/resources#nutrition',
+	},
+	{
+		isRightSection: false,
+		title: 'Services de diagnostic et de laboratoire',
+		subTitle:
+			'Notre clinique est équipée d’outils de diagnostic modernes pour évaluer rapidement et précisément la santé de votre animal. Des analyses sanguines à l’imagerie, nous fournissons des résultats fiables qui orientent des plans de traitement efficaces et vous offrent une tranquillité d’esprit.',
+		img: usingTools,
+		imgAlt: ' ',
+	},
 ];
 
 const pageTitle: string = `Services | ${SITE.title_fr}`;
 ---
 
 <MainLayout
-  title={pageTitle}
-  lang="fr"
-  structuredData={{
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${SITE.url}/fr/services`,
-    "url": `${SITE.url}/fr/services`,
-    "name": `Services | ${SITE.title_fr}`,
-    "description": "Vétérinaire BrightPaws offre des services vétérinaires complets, y compris les soins préventifs, les soins dentaires, la chirurgie, le diagnostic, le toilettage et la pension, pour soutenir la santé et le bien-être de votre animal.",
-    "isPartOf": {
-      "@type": "WebSite",
-      "url": SITE.url,
-      "name": SITE.title_fr,
-      "description": SITE.description_fr,
-    },
-    "inLanguage": "fr-CA",
-  }}
+	title={pageTitle}
+	lang="fr"
+	structuredData={{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		'@id': `${SITE.url}/fr/services`,
+		url: `${SITE.url}/fr/services`,
+		name: `Services | ${SITE.title_fr}`,
+		description:
+			'Vétérinaire BrightPaws offre des services vétérinaires complets, y compris les soins préventifs, les soins dentaires, la chirurgie, le diagnostic, le toilettage et la pension, pour soutenir la santé et le bien-être de votre animal.',
+		isPartOf: {
+			'@type': 'WebSite',
+			url: SITE.url,
+			name: SITE.title_fr,
+			description: SITE.description_fr,
+		},
+		inLanguage: 'fr-CA',
+	}}
 >
-  <HeroSection
-    title=`Des soins complets à <span class="text-yellow-500 dark:text-yellow-400">chaque étape de la vie de votre animal</span>`
-    subTitle="De la prévention aux soins dentaires, en passant par la chirurgie, le diagnostic, le toilettage et la pension, Vétérinaire BrightPaws offre des soins complets pour la santé, le confort et le bien-être de vos animaux."
-    withReview={false}
-    src={heroImage}
-    alt=" "
-  />
-  {
-    /* RightSection and LeftSection contain details about various services along with pertinent imagery.
+	<HeroSection
+		title=`Des soins complets à <span class="text-yellow-500 dark:text-yellow-400">chaque étape de la vie de votre animal</span>`
+		subTitle="De la prévention aux soins dentaires, en passant par la chirurgie, le diagnostic, le toilettage et la pension, Vétérinaire BrightPaws offre des soins complets pour la santé, le confort et le bien-être de vos animaux."
+		withReview={false}
+		src={heroImage}
+		alt=" "
+	/>
+	{
+		/* RightSection and LeftSection contain details about various services along with pertinent imagery.
   They alternate for variety in design.
   The 'btnExists' property is used to toggle the display of a button in these sections.
   When btnExists={true}, a button is displayed.
@@ -146,54 +147,54 @@ const pageTitle: string = `Services | ${SITE.title_fr}`;
   RightSection can also conditionally render one or two images based on the 'single' property.
   If 'single' is true, it displays one image, otherwise it displays two.
   */
-  }
-  {
-    articles.map(article => {
-      return article.isRightSection ? (
-        <RightSection
-          title={article.title}
-          subTitle={article.subTitle}
-          single={article.single}
-          imgOne={article.imgOne}
-          imgOneAlt={article.imgOneAlt}
-          imgTwo={article.imgTwo}
-          imgTwoAlt={article.imgTwoAlt}
-          btnExists={article.btnExists}
-          btnTitle={article.btnTitle}
-          btnURL={article.btnURL}
-        />
-      ) : (
-        <LeftSection
-          title={article.title}
-          subTitle={article.subTitle}
-          img={article.img}
-          imgAlt={article.imgAlt}
-          btnExists={article.btnExists}
-          btnTitle={article.btnTitle}
-          btnURL={article.btnURL}
-        />
-      );
-    })
-  }
-  {/* FeaturesStats section showcases essential stats valuable to users */}
-  <FeaturesStats
-  title="Des soins de confiance sur lesquels vous pouvez compter"
-  subTitle="Chez Vétérinaire BrightPaws, notre engagement envers des soins attentionnés et une excellence professionnelle se reflète dans la confiance que nos clients nous accordent chaque jour. Nous sommes fiers de soutenir les animaux et leurs familles avec des services vétérinaires fiables et de haute qualité."
-  mainStatTitle="96%"
-  mainStatSubTitle="des propriétaires d’animaux évaluent leur expérience chez Vétérinaire BrightPaws comme excellente"
-  stats={[
-    {
-      stat: "5,000+",
-      description: "animaux soignés chaque année",
-    },
-    {
-      stat: "10+",
-      description: "années d’expérience vétérinaire",
-    },
-    {
-      stat: "24/7",
-      description: "disponibilité des soins d’urgence",
-    },
-  ]}
-/>
+	}
+	{
+		articles.map(article => {
+			return article.isRightSection ? (
+				<RightSection
+					title={article.title}
+					subTitle={article.subTitle}
+					single={article.single}
+					imgOne={article.imgOne}
+					imgOneAlt={article.imgOneAlt}
+					imgTwo={article.imgTwo}
+					imgTwoAlt={article.imgTwoAlt}
+					btnExists={article.btnExists}
+					btnTitle={article.btnTitle}
+					btnURL={article.btnURL}
+				/>
+			) : (
+				<LeftSection
+					title={article.title}
+					subTitle={article.subTitle}
+					img={article.img}
+					imgAlt={article.imgAlt}
+					btnExists={article.btnExists}
+					btnTitle={article.btnTitle}
+					btnURL={article.btnURL}
+				/>
+			);
+		})
+	}
+	{/* FeaturesStats section showcases essential stats valuable to users */}
+	<FeaturesStats
+		title="Des soins de confiance sur lesquels vous pouvez compter"
+		subTitle="Chez Vétérinaire BrightPaws, notre engagement envers des soins attentionnés et une excellence professionnelle se reflète dans la confiance que nos clients nous accordent chaque jour. Nous sommes fiers de soutenir les animaux et leurs familles avec des services vétérinaires fiables et de haute qualité."
+		mainStatTitle="96%"
+		mainStatSubTitle="des propriétaires d’animaux évaluent leur expérience chez Vétérinaire BrightPaws comme excellente"
+		stats={[
+			{
+				stat: '5,000+',
+				description: 'animaux soignés chaque année',
+			},
+			{
+				stat: '10+',
+				description: 'années d’expérience vétérinaire',
+			},
+			{
+				stat: '24/7',
+				description: 'disponibilité des soins d’urgence',
+			},
+		]}
+	/>
 </MainLayout>

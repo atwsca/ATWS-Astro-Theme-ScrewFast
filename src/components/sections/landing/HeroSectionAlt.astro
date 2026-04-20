@@ -1,62 +1,65 @@
 ---
 // Import the necessary dependencies
-import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
-import SecondaryCTA from "@components/ui/buttons/SecondaryCTA.astro";
+import PrimaryCTA from '@components/ui/buttons/PrimaryCTA.astro';
+import SecondaryCTA from '@components/ui/buttons/SecondaryCTA.astro';
 
 // Define props from Astro
-const { title, subTitle, primaryBtn, primaryBtnUrl, secondaryBtn, secondaryBtnUrl } = Astro.props;
+const {
+	title,
+	subTitle,
+	primaryBtn,
+	primaryBtnUrl,
+	secondaryBtn,
+	secondaryBtnUrl,
+} = Astro.props;
 
 const btnTitle =
-  Astro.currentLocale === 'fr'
-    ? 'Continuer avec Github'
-    : 'Continue with Github';
+	Astro.currentLocale === 'fr'
+		? 'Continuer avec Github'
+		: 'Continue with Github';
 
 // Define TypeScript interface for props
 interface Props {
-  title: string;
-  subTitle?: string;
-  primaryBtn?: string;
-  primaryBtnUrl?: string;
-  secondaryBtn?: string;
-  secondaryBtnUrl?: string;
+	title: string;
+	subTitle?: string;
+	primaryBtn?: string;
+	primaryBtnUrl?: string;
+	secondaryBtn?: string;
+	secondaryBtnUrl?: string;
 }
 ---
 
 <section
-  class="relative mx-auto max-w-[85rem] px-4 pt-10 pb-24 sm:px-6 lg:px-8"
+	class="relative mx-auto max-w-[85rem] px-4 pt-10 pb-24 sm:px-6 lg:px-8"
 >
-  <!-- Hero Section Heading -->
-  <div class="mx-auto mt-5 max-w-xl text-center">
-    <h2
-      class="block text-4xl leading-tight font-bold tracking-tight text-balance text-neutral-800 md:text-5xl lg:text-6xl dark:text-neutral-200"
-    >
-      {title}
-    </h2>
-  </div>
-  {/* Hero Section Sub-heading */}
-  <div class="mx-auto mt-5 max-w-3xl text-center">
-    {
-      subTitle && (
-        <p class="text-lg text-pretty text-neutral-600 dark:text-neutral-400">
-          {subTitle}
-        </p>
-      )
-    }
-  </div>
-  {
-    (primaryBtn || secondaryBtn) && (
-      <div class="mt-8 flex justify-center gap-3">
-        {
-          primaryBtn && (
-              <PrimaryCTA url={primaryBtnUrl} title={primaryBtn}/>
-          )
-        }
-        {
-          secondaryBtn && (
-              <SecondaryCTA url={secondaryBtnUrl} title={secondaryBtn}/>
-          )
-        }
-      </div>
-    )
-  }
+	<!-- Hero Section Heading -->
+	<div class="mx-auto mt-5 max-w-xl text-center">
+		<h2
+			class="block text-4xl leading-tight font-bold tracking-tight text-balance text-neutral-800 md:text-5xl lg:text-6xl dark:text-neutral-200"
+		>
+			{title}
+		</h2>
+	</div>
+	{/* Hero Section Sub-heading */}
+	<div class="mx-auto mt-5 max-w-3xl text-center">
+		{
+			subTitle && (
+				<p class="text-lg text-pretty text-neutral-600 dark:text-neutral-400">
+					{subTitle}
+				</p>
+			)
+		}
+	</div>
+	{
+		(primaryBtn || secondaryBtn) && (
+			<div class="mt-8 flex justify-center gap-3">
+				{primaryBtn && (
+					<PrimaryCTA url={primaryBtnUrl} title={primaryBtn} />
+				)}
+				{secondaryBtn && (
+					<SecondaryCTA url={secondaryBtnUrl} title={secondaryBtn} />
+				)}
+			</div>
+		)
+	}
 </section>
