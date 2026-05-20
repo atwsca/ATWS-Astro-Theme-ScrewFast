@@ -1,0 +1,472 @@
+---
+// Import the necessary dependencies.
+import AuthBtn from '@components/ui/buttons/AuthBtn.astro';
+import TextInput from '@components/ui/forms/input/TextInput.astro';
+import EmailContactInput from '@components/ui/forms/input/EmailContactInput.astro';
+import PhoneInput from '@components/ui/forms/input/PhoneInput.astro';
+import TextAreaInput from '@components/ui/forms/input/TextAreaInput.astro';
+import DropdownSelect from '@components/ui/forms/input/DropdownSelect.astro';
+import RadioGroupInput from '@components/ui/forms/input/RadioGroupInput.astro';
+
+import type { Option as DropdownOption } from '@components/ui/forms/input/DropdownSelect.astro';
+import type { Option as RadioGroupOption } from '@components/ui/forms/input/RadioGroupInput.astro';
+
+
+const locale = Astro.currentLocale === 'fr' ? 'fr-CA' : 'en-CA';
+const subject = Astro.currentLocale === 'fr' ? '[fr-CA] Demande de rendez-vous' : '[en-CA] Appointment Booking Request';
+
+//In cases like preferredTime where it will be passed to <RadioGroupInput> the options field must have "satisfies Option[]" after the array for every options field.
+const appointmentFormText = {
+	'en-CA': {
+		owner: {
+			firstName: {
+				label: `First Name`,
+				name: `Owner's First Name`,
+			},
+			lastName: {
+				label: `Last Name`,
+				name: `Owner's Last Name`,
+			},
+			email: {
+				label: `Email Address`,
+				name: `Email Address`,
+			},
+			phone: {
+				label: `Phone Number`,
+				name: `Owner's Phone Number`,
+			}
+		},
+		petInformation: {
+			petName: {
+				label: `Pet Name`,
+				name: `Pet's Name`,
+			},
+			species: {
+				label: `Species`,
+				name: `Pet Species`,
+				options: [
+					//Order determined by grouping different animals into different tiers then displaying them alphabetically.
+					//For Example:
+					//Tier 1 (Most Common Household Pets): Cats, Dogs
+					//Tier 2 (Fairly common exotic/specialty pets): Bird, Rabbit, Reptile
+					//Tier 3 (Umbrella Category): Small Mammals
+					//Tier 4 (Final Fallback): Other
+					{
+						label: `Cat`,
+						value: `Cat`,
+					},
+					{
+						label: `Dog`,
+						value: `Dog`,
+					},
+					{
+						label: `Bird`,
+						value: `Bird`,
+					},
+					{
+						label: `Rabbit`,
+						value: `Rabbit`,
+					},
+					{
+						label: `Reptile`,
+						value: `Reptile`,
+					},
+					{
+						label: `Small Mammal (e.g. hamsters, guinea pigs, ferrets, rats, mice)`,
+						value: `Small Mammal (e.g. hamsters, guinea pigs, ferrets, rats, mice)`,
+					},
+					{
+						label: `Other`,
+						value: `Other`,
+						key: `pet-species-other`,
+					},
+				] satisfies DropdownOption[],
+				otherSpeciesNote: `If your pet’s species is not listed, our team will contact you for more information. If we are unable to provide care for your pet, we will do our best to help you find a clinic that can.`,
+			},
+			breed: {
+				label: `Breed`,
+				name: `Pet Breed`,
+			},
+			age: {
+				label: `Age`,
+				name: `Pet Age`,
+				note: `If your pet is under 1 year old, please enter their age in months or weeks (e.g., “3 months”, “2 weeks”, or “5 months, 3 weeks”).`,
+			}
+		},
+		appointmentDetails: {
+			reason: {
+				label: `Reason for Visit`,
+				name: `Reason for Visit`,
+				options: [
+					{
+						label: `Routine Check-up`,
+						value: `Routine Check-up`,
+					},
+					{
+						label: `Vaccination`,
+						value: `Vaccination`,
+					},
+					{
+						label: `Sick Visit`,
+						value: `Sick Visit`,
+					},
+					{
+						label: `Injury or Pain`,
+						value: `Injury or Pain`,
+					},
+					{
+						label: `Skin or Allergy Issues`,
+						value: `Skin or Allergy Issues`,
+					},
+					{
+						label: `Dental Concern`,
+						value: `Dental Concern`,
+					},
+					{
+						label: `Behavioral Concern`,
+						value: `Behavioral Concern`,
+					},
+					{
+						label: `New Puppy or Kitten Visit`,
+						value: `New Puppy or Kitten Visit`,
+					},
+					{
+						label: `Follow-up Appointment`,
+						value: `Follow-up Appointment`,
+					},
+					{
+						label: `Prescription Refill`,
+						value: `Prescription Refill`,
+					},
+					{
+						label: `Other (We will contact you for more information)`,
+						value: `Other (We will contact you for more information)`,
+					},
+				] satisfies DropdownOption[],
+			},
+			preferredDate: {
+				label: `Preferred Date`,
+				name: `Preferred Appointment Date`,
+				note: `Please enter the date as Month Day (e.g., “May 13”).`,
+			},
+			preferredTime: {
+				label: `Preferred Time`,
+				name: `Preferred Appointment Time`,
+				options: [
+					{
+						label: `Morning`,
+						value: `Morning`,
+					},
+					{
+						label: `Afternoon`,
+						value: `Afternoon`,
+					},
+					{
+						label: `Anytime`,
+						value: `Anytime`,
+					}
+				] satisfies RadioGroupOption[],
+			},
+			visitedBefore: {
+				label: `Have you visited BrightPaws Vet before?`,
+				name: `Visited BrightPaws Vet Before`,
+			},
+			urgent: {
+				label: `Is this urgent?`,
+				name: `Urgent Appointment Request`,
+			}
+		}
+	},
+	'fr-CA': {
+		owner: {
+			firstName: {
+				label: `Prénom`,
+				name: `Prénom du propriétaire`,
+			},
+			lastName: {
+				label: `Nom de famille`,
+				name: `Nom de famille du propriétaire`,
+			},
+			email: {
+				label: `Adresse e-mail`,
+				name: `Adresse e-mail`,
+			},
+			phone: {
+				label: `Numéro de téléphone`,
+				name: `Numéro de téléphone du propriétaire`,
+			}
+		},
+		petInformation: {
+			petName: {
+				label: `Nom de l’animal`,
+				name: `Nom de l’animal`,
+			},
+			species: {
+				label: `Espèce`,
+				name: `Espèce de l’animal`,
+				options: [
+					{
+						label: `Chat`,
+						value: `Chat`,
+					},
+					{
+						label: `Chien`,
+						value: `Chien`,
+					},
+					{
+						label: `Lapin`,
+						value: `Lapin`,
+					},
+					{
+						label: `Oiseau`,
+						value: `Oiseau`,
+					},
+					{
+						label: `Reptile`,
+						value: `Reptile`,
+					},
+					{
+						label: `Petit mammifère (p. ex. : hamsters, cochons d’Inde, furets, rats, souris)`,
+						value: `Petit mammifère (p. ex. : hamsters, cochons d’Inde, furets, rats, souris)`,
+					},
+					{
+						label: `Autre`,
+						value: `Autre`,
+						key: `pet-species-other`,
+					},
+				] satisfies DropdownOption[],
+				otherSpeciesNote: `Si l’espèce de votre animal ne figure pas dans la liste, notre équipe vous contactera pour obtenir plus d’informations. Si nous ne pouvons pas fournir de soins à votre animal, nous ferons de notre mieux pour vous aider à trouver une clinique qui le pourra.`
+			},
+			breed: {
+				label: `Race`,
+				name: `Race de l’animal`,
+			},
+			age: {
+				label: `Âge`,
+				name: `Âge de l’animal`,
+				note: `Si votre animal a moins d’un an, veuillez indiquer son âge en mois ou en semaines (p. ex. : « 3 mois », « 2 semaines » ou « 5 mois, 3 semaines »).`,
+			}
+		},
+		appointmentDetails: {
+			reason: {
+				label: `Raison de la visite`,
+				name: `Raison de la visite`,
+				options: [
+					{
+						label: `Examen de routine`,
+						value: `Examen de routine`,
+					},
+					{
+						label: `Vaccination`,
+						value: `Vaccination`,
+					},
+					{
+						label: `Consultation pour maladie`,
+						value: `Consultation pour maladie`,
+					},
+					{
+						label: `Blessure ou douleur`,
+						value: `Blessure ou douleur`,
+					},
+					{
+						label: `Problèmes de peau ou allergies`,
+						value: `Problèmes de peau ou allergies`,
+					},
+					{
+						label: `Problème dentaire`,
+						value: `Problème dentaire`,
+					},
+					{
+						label: `Problème comportemental`,
+						value: `Problème comportemental`,
+					},
+					{
+						label: `Première visite pour chiot ou chaton`,
+						value: `Première visite pour chiot ou chaton`,
+					},
+					{
+						label: `Rendez-vous de suivi`,
+						value: `Rendez-vous de suivi`,
+					},
+					{
+						label: `Renouvellement de prescription`,
+						value: `Renouvellement de prescription`,
+					},
+					{
+						label: `Autre (Nous vous contacterons pour plus d’informations)`,
+						value: `Autre (Nous vous contacterons pour plus d’informations)`,
+					},
+				] satisfies DropdownOption[],
+			},
+			preferredDate: {
+				label: `Date souhaitée`,
+				name: `Date de rendez-vous souhaitée`,
+				note: `Veuillez entrer la date sous la forme jour mois (p. ex. : « 13 mai »).`,
+			},
+			preferredTime: {
+				label: `Heure souhaitée`,
+				name: `Heure de rendez-vous souhaitée`,
+				options: [
+					{
+						label: `Matin`,
+						value: `Matin`,
+					},
+					{
+						label: `Après-midi`,
+						value: `Après-midi`,
+					},
+					{
+						label: `N’importe quand`,
+						value: `N’importe quand`,
+					}
+				] satisfies RadioGroupOption[],
+			},
+			visitedBefore: {
+				label: `Avez-vous déjà visité Vétérinaire BrightPaws?`,
+				name: `A déjà visité Vétérinaire BrightPaws`,
+			},
+			urgent: {
+				label: `Est-ce urgent?`,
+				name: `Demande de rendez-vous urgente`,
+			}
+		}
+	}
+} as const;
+
+const formText = appointmentFormText[locale];
+const accessKey = import.meta.env.Web3FormAccessKey;
+---
+<form action="https://api.web3forms" method="POST" class="grid gap-8 md:grid-cols-2">
+	<input type="hidden" name="access_key" value={accessKey} />
+	<input type="hidden" name="subject" value={subject} />
+	<input type="hidden" name="submission-locale" value={locale} />
+
+	<section>
+		<!-- Owner Information -->
+		<!-- Contains: Full name (requried), Email (required), Phone (Required) -->
+		<TextInput 
+			id="owner-firstname"
+			label={formText.owner.firstName.label}
+			name={formText.owner.firstName.name}
+			required
+		/>
+		<TextInput
+			id="owner-lastname"
+			label={formText.owner.lastName.label}
+			name={formText.owner.lastName.name}
+			required
+		/>
+		<EmailContactInput
+			id="owner-email"
+			label={formText.owner.email.label}
+			name={formText.owner.email.name}
+			required
+		/>
+		<PhoneInput
+			id="owner-phone"
+			label={formText.owner.phone.label}
+			name={formText.owner.phone.name}
+		/>
+	</section>
+	<section>
+		<!-- Pet Information -->
+		<!--
+			Contains: Pet Name (required),
+			Species (Dropdown)(required),
+			Breed,
+			Age (required),
+			Age Helper Text Disclaimer
+		-->
+		<TextInput
+			id="pet-name"
+			label={formText.petInformation.petName.label}
+			name={formText.petInformation.petName.name}
+			required
+		/>
+		<DropdownSelect
+			id="pet-species"
+			label={formText.petInformation.species.label}
+			name={formText.petInformation.species.name}
+			options={formText.petInformation.species.options}
+		/>
+		<script type="text/javascript" is:inline>
+			const speciesSelect = document.getElementById('pet-species');
+			const otherNote = document.getElementById('pet-species-other-note');
+
+			speciesSelect?.addEventListener('change', () => {
+				const selectedOption = speciesSelect.selectedOption[0];
+				if(selectedOption?.dataset.key === 'pet-species-other')
+				{
+					otherNote?.classList.remove('hidden');
+				}
+				else
+				{
+					otherNote?.classList.add('hidden');
+				}
+			});
+		</script>
+		<p id="pet-species-other-note" class="hidden mt-3 text-sm text-neutral-600 dark:text-neutral-400">{formText.petInformation.species.otherSpeciesNote}</p>
+	   <TextInput
+			id="pet-breed"
+			label={formText.petInformation.breed.label}
+			name={formText.petInformation.breed.name}
+	   />
+	   <TextInput
+			id="pet-age"
+			label={formText.petInformation.age.label}
+			name={formText.petInformation.age.name}
+			required
+	   />
+	   <p>{formText.petInformation.age.note}</p>
+
+	</section>
+	<section class="md:col-span-2">
+		<!-- Appointment Details -->
+		<!-- 
+			Contains:
+				Reason for Visit (dropdown) (required),
+				Preferred Date (required), 
+				Preferred Time (Radio Buttons: Morning, Afternoon, Anytime) (required),
+				Have you visited before (Radio Buttons: Yes, No, Not Sure) (required),
+				Is this Urgent (Radio Buttons: Yes, No) (required)
+		-->
+		<DropdownSelect
+			id="appointment-reason"
+			label={formText.appointmentDetails.reason.label}
+			name={formText.appointmentDetails.reason.name}
+			options={formText.appointmentDetails.reason.options}
+		/>
+		<TextInput
+			id="appointment-preferred-date"
+			label={formText.appointmentDetails.preferredDate.label}
+			name={formText.appointmentDetails.preferredDate.name}
+			required
+		/>
+		<p>{formText.appointmentDetails.preferredDate.note}</p>
+
+		<RadioGroupInput
+			id="appointment-preferred-time"
+			label={formText.appointmentDetails.preferredTime.label}
+			name={formText.appointmentDetails.preferredTime.name}
+			options={formText.appointmentDetails.preferredTime.options}
+			required
+		/>
+	</section>
+
+	<section class="md:col-span-2">
+		<!-- Additional Notes (full width text area) -->
+	</section>
+
+	<section class="md:col-span-2">
+		<!-- Photo / Records Disclaimer -->
+		<!--
+			Will contain following disclaimer:
+				Need to share photos or records?
+				For your privacy and security, we don’t collect files through this form. If needed, our team will reach out with secure options to share images or medical history.
+		-->
+	</section>
+
+	<section class="md:col-span-2">
+		<!-- Consent + Submit -->
+	</section>
+</form>

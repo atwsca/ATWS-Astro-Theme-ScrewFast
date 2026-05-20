@@ -1,0 +1,54 @@
+---
+interface Option {
+    label: string;
+    value: string;
+}
+interface Props {
+    id: string;
+    name: string;
+    label: string;
+    options: Option[];
+    required?: boolean;
+}
+
+const {
+    id,
+    name,
+    label,
+    options,
+    required = false,
+} = Astro.props
+---
+<fieldset>
+	<legend class="mb-3 text-sm font-medium text-neutral-700 dark:text-neutral-300">
+		{label}{required ? ' *' : ''}
+	</legend>
+
+	<div class="flex flex-wrap gap-3">
+		{
+			options.map((option) => {
+				const optionId = `${id}-${option.value}`;
+
+				return (
+					<div>
+						<input
+							type="radio"
+							id={optionId}
+							name={name}
+							value={option.value}
+							required={required}
+							class="peer sr-only"
+						/>
+
+						<label
+							for={optionId}
+							class="block cursor-pointer rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-700 transition hover:bg-neutral-100 peer-checked:border-neutral-700 peer-checked:bg-neutral-700 peer-checked:text-white focus:outline-hidden dark:border-neutral-600 dark:bg-neutral-700/30 dark:text-neutral-300 dark:hover:bg-neutral-700 dark:peer-checked:border-neutral-300 dark:peer-checked:bg-neutral-300 dark:peer-checked:text-neutral-900"
+						>
+							{option.label}
+						</label>
+					</div>
+				);
+			})
+		}
+	</div>
+</fieldset>
