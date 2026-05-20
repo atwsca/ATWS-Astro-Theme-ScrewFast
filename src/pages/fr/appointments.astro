@@ -1,0 +1,10 @@
+---
+// Import the necessary components
+import MainLayout from '@/layouts/MainLayout.astro';
+import BookAppointmentsForm from '@components/sections/misc/BookAppointmentForm.astro';
+import { SITE } from '@data/constants';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+---
+<MainLayout>
+    <BookAppointmentsForm />
+</MainLayout>

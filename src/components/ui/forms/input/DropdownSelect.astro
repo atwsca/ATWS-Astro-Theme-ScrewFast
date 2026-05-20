@@ -2,7 +2,6 @@
 export interface Option {
 	label: string;
 	value: string;
-	key?: string;
 }
 interface Props {
 	id: string;
@@ -31,11 +30,11 @@ const {
 		required={required}
 		class="block w-full rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-700 focus:border-neutral-200 focus:ring-3 focus:ring-neutral-400 focus:outline-hidden disabled:pointer-events-none disabled:opacity-50 dark:border-neutral-600 dark:bg-neutral-700/30 dark:text-neutral-300 dark:focus:ring-1"
 	>
-		<option value="" disabled selected>{placeholder}</option>
+		<option class="bg-white text-neutral-700 dark:bg-neutral-800 dark:text-neutral-100" value="" disabled selected>{label}{required ? ' *' : ''}</option>
 
 		{
 			options.map((option) => (
-				<option data-key={option.key} value={option.value}>{option.label}</option>
+				<option class="bg-white text-neutral-700 dark:bg-neutral-800 dark:text-neutral-100" value={option.value}>{option.label}</option>
 			))
 		}
 	</select>

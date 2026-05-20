@@ -8,7 +8,7 @@ const navBarLinks = [
 	{ name: 'Home', url: '/' },
 	{ name: 'About Us', url: '/about' },
 	{ name: 'Services', url: '/services' },
-	{ name: 'Appointments', url: '#' },
+	{ name: 'Appointments', url: '/appointments' },
 	{ name: 'Resources', url: '#' },
 	{ name: 'Contact Us', url: '/contact' },
 ];
@@ -20,7 +20,7 @@ const footerLinks = [
 			{ name: 'Home', url: '/' },
 			{ name: 'About Us', url: '/about' },
 			{ name: 'Services', url: '/services' },
-			{ name: 'Appointments', url: '#' },
+			{ name: 'Appointments', url: '/appointments' },
 			{ name: 'Resources', url: '#' },
 			{ name: 'Contact Us', url: '/contact' },
 		],

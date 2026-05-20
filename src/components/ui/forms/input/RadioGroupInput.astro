@@ -1,5 +1,5 @@
 ---
-interface Option {
+export interface Option {
     label: string;
     value: string;
 }
@@ -20,7 +20,7 @@ const {
 } = Astro.props
 ---
 <fieldset>
-	<legend class="mb-3 text-sm font-medium text-neutral-700 dark:text-neutral-300">
+	<legend class="mb-2 text-sm font-medium text-neutral-700 dark:text-neutral-300">
 		{label}{required ? ' *' : ''}
 	</legend>
 
