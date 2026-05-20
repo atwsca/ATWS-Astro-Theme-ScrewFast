@@ -15,18 +15,22 @@ const pageTitle: string = `About | ${SITE.title}`;
 	structuredData={{
 		'@context': 'https://schema.org',
 		'@type': 'WebPage',
-		'@id': `${SITE.url}/about`,
-		url: `${SITE.url}/about`,
-		name: `About | ${SITE.title}`,
-		description:
+		'@id': `${SITE.url}/about/#webpage`,
+		'url': `${SITE.url}/about/`,
+		'name': `About | ${SITE.title}`,
+		'description':
 			'Learn more about BrightPaws Vet, our experienced team, and our commitment to providing compassionate, high-quality veterinary care for pets and their families.',
-		isPartOf: {
+		'isPartOf': {
 			'@type': 'WebSite',
-			url: SITE.url,
-			name: SITE.title,
-			description: SITE.description,
+			'@id': `${SITE.url}/#website`,
+			'url': `${SITE.url}/`,
+			'name': SITE.title,
+			'description': SITE.description,
 		},
-		inLanguage: 'en-CA',
+		'about': {
+			'@id': `${SITE.url}/#veterinaryClinic`,
+		},
+		'inLanguage': 'en-CA',
 	}}
 >
 	<HeroSection

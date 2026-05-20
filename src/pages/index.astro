@@ -7,6 +7,14 @@ import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro
 import TestimonialsSection from '@components/sections/testimonials/TestimonialsSection.astro';
 import heroImage from '@images/hero-image.avif';
 import features from '@data/features.json';
+import { SITE } from '@data/constants';
+
+import { getImage } from "astro:assets";
+// import ogImage from '@images/ogImage.avif'; //Add image to @images/ before uncommenting this.
+import logoRaw from '@images/icon.png';
+
+const logoOptimized = await getImage({src: logoRaw, format: 'png'});
+const logo = new URL(logoOptimized.src, Astro.site).href;
 
 const avatarSrcs: Array<string> = [
 	'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80',
@@ -16,7 +24,80 @@ const avatarSrcs: Array<string> = [
 ];
 ---
 
-<MainLayout>
+<MainLayout
+	customOgTitle={`${SITE.title} | ${SITE.description_short}`}
+	customDescription={SITE.description_short}
+	structuredData={{
+		'@context': 'https://schema.org',
+		'@graph': [
+			{
+				'@type': 'WebSite',
+				'@id': `${SITE.url}/#website`,
+				'url': `${SITE.url}/`,
+				'name': SITE.title,
+				'description': SITE.description,
+				'inLanguage': 'en-CA',
+				'publisher': {
+					'@id': `${SITE.url}/#veterinaryClinic`,
+				},
+			},
+			{
+				'@type': 'VeterinaryCare',
+				'@id': `${SITE.url}/#veterinaryClinic`,
+				'name': SITE.title,
+				'url': `${SITE.url}/`,
+				'description': SITE.description,
+				'slogan': SITE.tagline,
+				// 'image': ogImage,
+				'logo': logo,
+				// 'address': {
+				// 	'@type': 'PostalAddress',
+				// 	'streetAddress': '',
+				//  'addressLocality': '',
+				// 	'addressRegion': '',
+				// 	'postalCode': '',
+				// 	'addressCountry': 'CA'
+				// },
+				// 'telephone': '',
+				'openingHoursSpecification': [
+					{
+						'@type': 'OpeningHoursSpecification',
+						'dayOfWeek': [
+							'Monday',
+							'Tuesday',
+							'Wednesday',
+							'Thursday',
+						],
+						'opens': '08:00',
+						'closes': '18:00',
+					},
+					{
+						'@type': 'OpeningHoursSpecification',
+						'dayOfWeek': [
+							'Friday',
+						],
+						'opens': '09:00',
+						'closes': '18:00',
+					},
+				],
+			},
+			{
+				'@type': 'WebPage',
+				'@id': `${SITE.url}/#webpage`,
+				'url': `${SITE.url}/`,
+				'name': SITE.title,
+				'description': SITE.description,
+				'isPartOf': {
+					'@id': `${SITE.url}/#website`
+				},
+				'about': {
+    				'@id': `${SITE.url}/#veterinaryClinic`,
+  				},
+				'inLanguage': 'en-CA',
+			}
+		],
+	}}
+>
 	<HeroSection
 		title=`Caring for Your Pets <span
         class="text-yellow-500 dark:text-yellow-400">Like They’re Our Own</span>`

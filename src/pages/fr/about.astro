@@ -17,18 +17,22 @@ const pageTitle: string = `À propos | ${SITE.title_fr}`;
 	structuredData={{
 		'@context': 'https://schema.org',
 		'@type': 'WebPage',
-		'@id': `${SITE.url}/fr/about`,
-		url: `${SITE.url}/fr/about`,
-		name: `À propos | ${SITE.title_fr}`,
-		description:
+		'@id': `${SITE.url}/fr/about/#webpage`,
+		'url': `${SITE.url}/fr/about/`,
+		'name': `À propos | ${SITE.title_fr}`,
+		'description':
 			'Découvrez Vétérinaire BrightPaws, une clinique offrant des soins vétérinaires attentionnés, une équipe expérimentée et une approche moderne pour accompagner votre animal à chaque étape de sa vie.',
-		isPartOf: {
+		'isPartOf': {
 			'@type': 'WebSite',
-			url: SITE.url,
-			name: SITE.title_fr,
-			description: SITE.description_fr,
+			'@id': `${SITE.url}/#website`,
+			'url': `${SITE.url}/`,
+			'name': SITE.title_fr,
+			'description': SITE.description_fr,
 		},
-		inLanguage: 'fr-CA',
+		'about': {
+			'@id': `${SITE.url}/#veterinaryClinic`,
+		},
+		'inLanguage': 'fr-CA',
 	}}
 >
 	<HeroSection

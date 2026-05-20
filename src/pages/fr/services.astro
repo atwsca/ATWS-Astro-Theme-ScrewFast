@@ -117,18 +117,22 @@ const pageTitle: string = `Services | ${SITE.title_fr}`;
 	structuredData={{
 		'@context': 'https://schema.org',
 		'@type': 'WebPage',
-		'@id': `${SITE.url}/fr/services`,
-		url: `${SITE.url}/fr/services`,
-		name: `Services | ${SITE.title_fr}`,
-		description:
+		'@id': `${SITE.url}/fr/services/#webpage`,
+		'url': `${SITE.url}/fr/services/`,
+		'name': `Services | ${SITE.title_fr}`,
+		'description':
 			'Vétérinaire BrightPaws offre des services vétérinaires complets, y compris les soins préventifs, les soins dentaires, la chirurgie, le diagnostic, le toilettage et la pension, pour soutenir la santé et le bien-être de votre animal.',
-		isPartOf: {
+		'isPartOf': {
 			'@type': 'WebSite',
-			url: SITE.url,
-			name: SITE.title_fr,
-			description: SITE.description_fr,
+			'@id': `${SITE.url}/#website`,
+			'url': `${SITE.url}/`,
+			'name': SITE.title_fr,
+			'description': SITE.description_fr,
 		},
-		inLanguage: 'fr-CA',
+		'about': {
+			'@id': `${SITE.url}/#veterinaryClinic`,
+		},
+		'inLanguage': 'fr-CA',
 	}}
 >
 	<HeroSection

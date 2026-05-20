@@ -12,7 +12,7 @@ export const SITE = {
 	description_short: 'Caring, full-service veterinary care for your pets.',
 	description_short_fr:
 		'Des soins vétérinaires complets et attentionnés pour vos animaux.',
-	url: '',
+	url: 'http://localhost:4321',
 	author: 'Adroit Technologies',
 };
 

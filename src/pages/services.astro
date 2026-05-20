@@ -107,30 +107,29 @@ const articles: Article[] = [
 ];
 
 const pageTitle: string = `Services | ${SITE.title}`;
-const metaDescription =
-	'Uniting expertise with your vision, ScrewFast provides exceptional service and comprehensive solutions in the hardware and construction industry, from consultation to project completion.';
-const ogTitle = 'Expert Consultation Services | ScrewFast';
 ---
 
 <MainLayout
 	title={pageTitle}
-	customDescription={metaDescription}
-	customOgTitle={ogTitle}
 	structuredData={{
 		'@context': 'https://schema.org',
 		'@type': 'WebPage',
-		'@id': `${SITE.url}/services`,
-		url: `${SITE.url}/services`,
-		name: `Veterinary Services | ${SITE.title}`,
-		description:
+		'@id': `${SITE.url}/services/#webpage`,
+		'url': `${SITE.url}/services/`,
+		'name': `Veterinary Services | ${SITE.title}`,
+		'description':
 			'BrightPaws Vet offers comprehensive veterinary services including preventive care, dental treatments, surgery, diagnostics, grooming, and boarding to support your pet’s health at every stage of life.',
-		isPartOf: {
+		'isPartOf': {
 			'@type': 'WebSite',
-			url: SITE.url,
-			name: SITE.title,
-			description: SITE.description,
+			'@id': `${SITE.url}/#website`,
+			'url': `${SITE.url}/`,
+			'name': SITE.title,
+			'description': SITE.description,
 		},
-		inLanguage: 'en-CA',
+		'about': {
+			'@id': `${SITE.url}/#veterinaryClinic`,
+		},
+		'inLanguage': 'en-CA',
 	}}
 >
 	<HeroSection
