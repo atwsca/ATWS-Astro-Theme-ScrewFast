@@ -1,4 +1,6 @@
 ---
+const { id, name, label, options, required = false } = Astro.props
+
 export interface Option {
     label: string;
     value: string;
@@ -11,17 +13,19 @@ interface Props {
     required?: boolean;
 }
 
-const {
-    id,
-    name,
-    label,
-    options,
-    required = false,
-} = Astro.props
+const screen_reader_required_text = Astro.currentLocale === 'fr' ? ', obligatoire' : ', required';
+const screen_reader_optional_text = Astro.currentLocale === 'fr' ? ', facultatif' : ', optional';
 ---
 <fieldset>
 	<legend class="mb-2 text-sm font-medium text-neutral-700 dark:text-neutral-300">
-		{label}{required ? ' *' : ''}
+		{label}{required ? (
+			<Fragment>
+				<span aria-hidden="true"> *</span>
+				<span class="sr-only">{screen_reader_required_text}</span>
+			</Fragment>
+		) : (
+			<span class="sr-only">{screen_reader_optional_text}</span>
+		)}
 	</legend>
 
 	<div class="flex flex-wrap gap-3">

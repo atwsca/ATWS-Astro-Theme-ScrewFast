@@ -1,4 +1,8 @@
 ---
+import { fade } from 'astro:transitions';
+
+const { id,	name, label, options, placeholder = label, required = false } = Astro.props;
+
 export interface Option {
 	label: string;
 	value: string;
@@ -12,17 +16,11 @@ interface Props {
 	required?: boolean
 }
 
-const {
-	id,
-	name,
-	label,
-	options,
-	placeholder,
-	required,
-} = Astro.props;
+const screen_reader_required_text = Astro.currentLocale === 'fr' ? ', obligatoire' : ', required';
+const screen_reader_optional_text = Astro.currentLocale === 'fr' ? ', facultatif' : ', optional';
 ---
 <div>
-	<label for={id} class="sr-only">{label}</label>
+	<label for={id} class="sr-only">{label}{required ? screen_reader_required_text : screen_reader_optional_text}</label>
 
 	<select
 		id={id}
@@ -30,7 +28,7 @@ const {
 		required={required}
 		class="block w-full rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-700 focus:border-neutral-200 focus:ring-3 focus:ring-neutral-400 focus:outline-hidden disabled:pointer-events-none disabled:opacity-50 dark:border-neutral-600 dark:bg-neutral-700/30 dark:text-neutral-300 dark:focus:ring-1"
 	>
-		<option class="bg-white text-neutral-700 dark:bg-neutral-800 dark:text-neutral-100" value="" disabled selected>{label}{required ? ' *' : ''}</option>
+		<option class="bg-white text-neutral-700 dark:bg-neutral-800 dark:text-neutral-100" value="" disabled selected>{placeholder}{required ? ' *' : ''}</option>
 
 		{
 			options.map((option) => (

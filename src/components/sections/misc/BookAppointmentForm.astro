@@ -10,6 +10,7 @@ import RadioGroupInput from '@components/ui/forms/input/RadioGroupInput.astro';
 
 import type { Option as DropdownOption } from '@components/ui/forms/input/DropdownSelect.astro';
 import type { Option as RadioGroupOption } from '@components/ui/forms/input/RadioGroupInput.astro';
+import { fontProviders } from 'astro/config';
 
 
 const locale = Astro.currentLocale === 'fr' ? 'fr-CA' : 'en-CA';
@@ -35,7 +36,7 @@ const appointmentFormText = {
 			phone: {
 				label: `Phone Number`,
 				name: `Owner's Phone Number`,
-			}
+			},
 		},
 		petInformation: {
 			headerText: `Pet Information`,
@@ -92,7 +93,7 @@ const appointmentFormText = {
 				label: `Age`,
 				name: `Pet Age`,
 				note: `If your pet is under 1 year old, please enter their age in months or weeks (e.g., “3 months”, “2 weeks”, or “5 months, 3 weeks”).`,
-			}
+			},
 		},
 		appointmentDetails: {
 			headerText: `Appointment Details`,
@@ -176,8 +177,16 @@ const appointmentFormText = {
 			urgent: {
 				label: `Is this urgent?`,
 				name: `Urgent Appointment Request`,
-			}
-		}
+			},
+		},
+		additionalNotes: {
+			headerText: `Additional Details`,
+			label: `Additional Details`,
+			name: `Additional Details`,
+			placeholder: `Please describe your pet’s symptoms, concerns, or any additional medical information.`,
+		},
+		disclaimer: `<span class="font-bold">Need to share photos or records?</span><br />For your privacy and security, we don’t collect files through this form. If needed, our team will reach out with secure options to share images or medical history.`,
+		submitButtonText: `Book Appointment`,
 	},
 	'fr-CA': {
 		owner: {
@@ -197,7 +206,7 @@ const appointmentFormText = {
 			phone: {
 				label: `Numéro de téléphone`,
 				name: `Numéro de téléphone du propriétaire`,
-			}
+			},
 		},
 		petInformation: {
 			headerText: `Informations sur l’animal`,
@@ -248,7 +257,7 @@ const appointmentFormText = {
 				label: `Âge`,
 				name: `Âge de l’animal`,
 				note: `Si votre animal a moins d’un an, veuillez indiquer son âge en mois ou en semaines (p. ex. : « 3 mois », « 2 semaines » ou « 5 mois, 3 semaines »).`,
-			}
+			},
 		},
 		appointmentDetails: {
 			headerText: `Détails du rendez-vous`,
@@ -332,8 +341,16 @@ const appointmentFormText = {
 			urgent: {
 				label: `Est-ce urgent?`,
 				name: `Demande de rendez-vous urgente`,
-			}
-		}
+			},
+		},
+		additionalNotes: {
+			headerText: `Détails supplémentaires`,
+			label: `Détails supplémentaires`,
+			name: `Détails supplémentaires`,
+			placeholder: `Veuillez décrire les symptômes, les préoccupations ou toute information médicale supplémentaire concernant votre animal.`,
+		},
+		disclaimer: `<span class="font-bold">Besoin de partager des photos ou des dossiers?</span><br />Pour votre confidentialité et votre sécurité, nous ne recueillons pas de fichiers par l’intermédiaire de ce formulaire. Si nécessaire, notre équipe vous contactera avec des options sécurisées pour partager des images ou des antécédents médicaux.`,
+		submitButtonText: `Prendre rendez-vous`,
 	}
 } as const;
 
@@ -341,7 +358,7 @@ const formText = appointmentFormText[locale];
 const accessKey = import.meta.env.Web3FormAccessKey;
 ---
 <section class="mx-auto max-w-[85rem] gap-4 px-4 py-14 sm:px-6 md:gap-8 lg:px-8 2xl:max-w-full">
-	<form action="https://api.web3forms" method="POST" class="grid gap-8 md:grid-cols-2">
+	<form id="book-appointment-form" action="https://api.web3forms" method="POST" class="grid gap-8 md:grid-cols-2">
 		<input type="hidden" name="access_key" value={accessKey} />
 		<input type="hidden" name="subject" value={subject} />
 		<input type="hidden" name="submission-locale" value={locale} />
@@ -468,6 +485,16 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 
 		<section class="md:col-span-2">
 			<!-- Additional Notes (full width text area) -->
+			 <h3 class="text-neutral-600 dark:text-neutral-400">{formText.additionalNotes.headerText} <Fragment><span aria-hidden="true"> *</span><span class="sr-only">{Astro.currentLocale === 'fr' ? ', obligatoire' : ', required'}</span></Fragment></h3>
+			 <div class="mt-2">
+				<TextAreaInput
+					id="additional-notes-textarea"
+					label={formText.additionalNotes.label}
+					name={formText.additionalNotes.name}
+					placeholder={formText.additionalNotes.placeholder}
+					required
+				/>
+			 </div>
 		</section>
 
 		<section class="md:col-span-2">
@@ -477,10 +504,75 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 					Need to share photos or records?
 					For your privacy and security, we don’t collect files through this form. If needed, our team will reach out with secure options to share images or medical history.
 			-->
+			<p class="text-neutral-600 dark:text-neutral-400" set:html={formText.disclaimer} />
+		</section>
+		<section class="md:col-span-2">
+			<div id="form-h-captcha" class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" data-lang={Astro.currentLocale} data-theme="light" data-captcha="true"></div>
+			<script is:inline>
+				let hcaptchaWidgetId = null;
+				let previousDarkModeState = document.documentElement.classList.contains('dark');
+
+				function getCaptchaTheme() {
+					return document.documentElement.classList.contains('dark')
+						? 'dark'
+						: 'light';
+				}
+
+				function renderCaptcha() {
+					const container = document.getElementById('form-h-captcha');
+
+					if (!container || !window.hcaptcha) return;
+
+					container.innerHTML = '';
+
+					hcaptchaWidgetId = window.hcaptcha.render(container, {
+						sitekey: container.dataset.sitekey,
+						theme: getCaptchaTheme(),
+						hl: container.dataset.lang,
+					});
+				}
+
+				window.addEventListener('load', renderCaptcha);
+
+				const observer = new MutationObserver(() => {
+					const currentDarkModeState =
+						document.documentElement.classList.contains('dark');
+
+					if (currentDarkModeState === previousDarkModeState) {
+						return;
+					}
+
+					previousDarkModeState = currentDarkModeState;
+					renderCaptcha();
+				});
+
+				observer.observe(document.documentElement, {
+					attributes: true,
+					attributeFilter: ['class'],
+				});
+			</script>
 		</section>
 
 		<section class="md:col-span-2">
-			<!-- Consent + Submit -->
+			<AuthBtn 
+				title={formText.submitButtonText}
+			/>
 		</section>
 	</form>
+	<!-- Script for the web3forms h-captcha -->
+	<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+	<!-- Ensure Captcha Filled Out. -->
+	<script type="text/javascript">
+		const form = document.getElementById('book-appointment-form');
+		form.addEventListener('submit', function(e) {
+
+    		const hCaptcha = form.querySelector('textarea[name=h-captcha-response]').value;
+
+			if (!hCaptcha) {
+				e.preventDefault();
+				alert("Please fill out captcha field")
+				return
+			}
+		});
+	</script>
 </section>

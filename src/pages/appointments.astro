@@ -1,9 +1,18 @@
 ---
 // Import the necessary components
 import MainLayout from '@/layouts/MainLayout.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import heroImage from '@images/hero-image.avif';
 import BookAppointmentsForm from '@components/sections/misc/BookAppointmentForm.astro';
 import { SITE } from '@data/constants';
 ---
 <MainLayout>
+    <HeroSection
+		title=`Compassionate Care for <span class="text-yellow-500 dark:text-yellow-400">Every Stage</span> of Your Pet’s Life`
+		subTitle="Request an appointment with BrightPaws Vet using the form below. From routine check-ups and vaccinations to diagnostics, surgery, and urgent care, our team is here to support your pet’s health, comfort, and well-being."
+		withReview={false}
+		src={heroImage}
+		alt=" "
+	/>
     <BookAppointmentsForm />
 </MainLayout>

@@ -1,10 +1,19 @@
 ---
 // Import the necessary components
 import MainLayout from '@/layouts/MainLayout.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import heroImage from '@images/hero-image.avif';
 import BookAppointmentsForm from '@components/sections/misc/BookAppointmentForm.astro';
 import { SITE } from '@data/constants';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 ---
 <MainLayout>
+    <HeroSection
+		title=`Des soins attentionnés pour <span class="text-yellow-500 dark:text-yellow-400">chaque étape</span> de la vie de votre animal`
+		subTitle="Demandez un rendez-vous avec Vétérinaire BrightPaws en utilisant le formulaire ci-dessous. Des examens de routine et vaccinations aux diagnostics, chirurgies et soins urgents, notre équipe est là pour soutenir la santé, le confort et le bien-être de votre animal."
+		withReview={false}
+		src={heroImage}
+		alt=" "
+	/>
     <BookAppointmentsForm />
 </MainLayout>
