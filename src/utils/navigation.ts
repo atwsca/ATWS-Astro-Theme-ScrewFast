@@ -9,7 +9,7 @@ const navBarLinks = [
 	{ name: 'About Us', url: '/about' },
 	{ name: 'Services', url: '/services' },
 	{ name: 'Appointments', url: '/appointments' },
-	{ name: 'Resources', url: '#' },
+	{ name: 'Resources', url: '/resources' },
 	{ name: 'Contact Us', url: '/contact' },
 ];
 // An array of links for footer
@@ -21,7 +21,7 @@ const footerLinks = [
 			{ name: 'About Us', url: '/about' },
 			{ name: 'Services', url: '/services' },
 			{ name: 'Appointments', url: '/appointments' },
-			{ name: 'Resources', url: '#' },
+			{ name: 'Resources', url: '/resources' },
 			{ name: 'Contact Us', url: '/contact' },
 		],
 	},

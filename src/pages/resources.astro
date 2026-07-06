@@ -1,0 +1,246 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import heroImage from '@images/hero-image.avif';
+import ResourceQuickNav from '@components/ui/navigation/ResourceQuickNav.astro';
+import ResourceChecklistSection from '@/components/sections/resources/ResourceChecklistSection.astro';
+import FAQSection from '@/components/sections/misc/FAQ.astro';
+
+import { SITE } from '@data/constants';
+const pageTitle: string = `Resources | ${SITE.title}`;
+---
+<MainLayout
+	title={pageTitle}
+	structuredData={{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		'@id': `${SITE.url}/resources/#webpage`,
+		'url': `${SITE.url}/resources/`,
+		'name': `Resources | ${SITE.title}`,
+		'description':
+			'Explore pet care resources from BrightPaws Vet, including grooming and boarding preparation, nutrition guidance, vaccination information, appointment tips, senior pet care advice, and answers to frequently asked questions.',
+		'isPartOf': {
+			'@type': 'WebSite',
+			'@id': `${SITE.url}/#website`,
+			'url': `${SITE.url}/`,
+			'name': SITE.title,
+			'description': SITE.description,
+		},
+		'about': {
+			'@id': `${SITE.url}/#veterinaryClinic`,
+		},
+		'inLanguage': 'en-CA',
+	}}
+>
+	<HeroSection
+		title=`Your Trusted <span
+			class="text-yellow-500 dark:text-yellow-400">Veterinary Team</span>`
+		subTitle="At BrightPaws Vet, we believe informed pet owners are better prepared to support their pets' health and well-being. Explore our resources for practical guidance on nutrition, vaccinations, appointments, senior pet care, grooming, and boarding."
+		withReview={false}
+		src={heroImage}
+		alt=" "
+	/>
+    <ResourceQuickNav
+        id="quick-navigation"
+        title="Quick Navigation"
+        items={[
+            {
+                title: 'Grooming & Boarding Services',
+                description: 'Prepare your pet for grooming appointments and boarding stays.',
+                href: '#boarding-prep',
+            },
+			{
+				title: 'Nutrition & Wellness',
+				description: 'Tips for healthy diets, weight management, and wellness.',
+				href: '#nutrition',
+			},
+			{
+				title: 'Vaccination Information',
+				description: 'Learn why vaccinations are important and when they are recommended.',
+				href: '#vaccinations',
+			},
+			{
+				title: 'Preparing for Your Appointment',
+				description: 'Helpful information before visiting our clinic.',
+				href: '#appointment-prep',
+			},
+			{
+				title: 'Senior Pet Care',
+				description: 'Supporting your pet through their golden years.',
+				href: '#senior-care',
+			},
+			{
+				title: 'Frequently Asked Questions',
+				description: 'Find answers to common questions about appointments, records, boarding, and care.',
+				href: '#faqs',
+			}
+        ]}
+    />
+	<ResourceChecklistSection
+		id="boarding-prep"
+		title="Grooming & Boarding Preparation"
+		subtitle="Help your pet feel comfortable, safe, and cared for before their grooming appointment or boarding stay."
+		cards={[
+			{
+				title: 'Before Grooming',
+				items: [
+					'Brush your pet beforehand if they are comfortable with it.',
+					'Let us know about sensitive areas, skin concerns, or anxiety.',
+					'Make sure your pet has had a chance to use the bathroom before arrival.',
+					'Tell our team if your pet has had a difficult grooming experience in the past.',
+				],
+			},
+			{
+				title: 'Before Boarding',
+				items: [
+					'Bring your pet’s food, medication, and feeding instructions.',
+					'Label any belongings clearly with your pet’s name.',
+					'Provide current vaccination records if requested.',
+					'Share emergency contact details and any medical or behavioural concerns.',
+				],
+			}
+		]}
+		note="If your pet has special care needs, anxiety, medication requirements, or dietary restrictions, please let our team know before their visit so we can prepare appropriately."
+	/>
+	<ResourceChecklistSection
+		id="nutrition"
+		title="Nutrition & Wellness Guidance"
+		subtitle="Good nutrition plays an important role in your pet's overall health and quality of life."
+		cards={[
+			{
+				title: 'Choosing the Right Diet',
+				items: [
+					'Select food appropriate for your pet’s age and life stage.',
+					'Follow feeding guidelines as a starting point.',
+					'Consult your veterinarian before making major diet changes.',
+					'Ensure fresh water is always available.',
+				],
+			},
+			{
+				title: 'Maintaining a Healthy Weight',
+				items: [
+					'Monitor treats and table scraps.',
+					'Provide regular exercise and enrichment.',
+					'Schedule routine wellness exams.',
+					'Discuss weight concerns with your veterinarian.',
+				],
+			},
+		]}
+		note="Every pet is unique. Our team can help you create a nutrition plan tailored to your pet's individual needs."
+	/>
+	<ResourceChecklistSection
+		id="vaccinations"
+		title="Vaccination Information"
+		subtitle="Vaccinations help protect pets from preventable diseases and support community health."
+		cards={[
+			{
+				title: 'Why Vaccinations Matter',
+				items: [
+					'Help prevent serious illnesses.',
+					'Reduce the spread of disease.',
+					'Protect vulnerable pets.',
+					'Support long-term health and wellness.',
+				],
+			},
+			{
+				title: 'Before Your Vaccination Visit',
+				items: [
+					'Bring previous vaccination records if available.',
+					'Inform us of any health concerns.',
+					'Monitor your pet after vaccination.',
+					'Contact us if you notice unusual reactions.',
+				],
+			},
+		]}
+	/>
+	<ResourceChecklistSection
+		id="appointment-prep"
+		title="Preparing for Your Appointment"
+		cards={[
+			{
+				title: 'Before Your Visit',
+				items: [
+					'Bring any medical records or test results.',
+					'Write down questions you would like to ask.',
+					'Bring a list of current medications.',
+					'Ensure dogs are leashed and cats are secured in carriers.',
+				],
+			},
+			{
+				title: 'During Your Appointment',
+				items: [
+					'Share any changes in behaviour or appetite.',
+					'Discuss concerns openly with your veterinarian.',
+					'Ask questions about treatment options.',
+					'Review follow-up care instructions carefully.',
+				],
+			},
+		]}
+	/>
+	<ResourceChecklistSection
+		id="senior-care"
+		title="Senior Pet Care"
+		subtitle="As pets age, their healthcare needs can change."
+		cards={[
+			{
+				title: 'Monitoring Health Changes',
+				items: [
+					'Watch for changes in mobility.',
+					'Monitor appetite and weight.',
+					'Pay attention to behaviour changes.',
+					'Schedule regular wellness exams.',
+				],
+			},
+			{
+				title: 'Supporting Quality of Life',
+				items: [
+					'Provide comfortable resting areas.',
+					'Adjust exercise to your pet’s needs.',
+					'Follow medication instructions carefully.',
+					'Maintain a consistent routine.',
+				],
+			},
+		]}
+	/>
+    <div id="faqs" class="scroll-mt-20">
+		<FAQSection
+			title="Frequently Asked Questions"
+			faqs={{
+				subTitle:
+					'Find quick answers to common questions about appointments, records, boarding, and general pet care.',
+				faqs: [
+					{
+						question: 'Do I need to book an appointment in advance?',
+						answer:
+							'Appointments are recommended and required for most routine services, wellness exams, and non-emergency visits. If your pet requires urgent or emergency care, please contact us as soon as possible or come directly to the clinic so our team can assist you.',
+					},
+					{
+						question: 'What should I bring to my pet’s first visit?',
+						answer:
+							'Please bring any available medical records, vaccination history, current medications, and a list of questions or concerns you would like to discuss.',
+					},
+					{
+						question: 'Do you accept photos or medical records through the appointment form?',
+						answer:
+							'For privacy and security, we do not collect files through the appointment form. If photos or records are needed, our team will contact you with secure options for sharing them.',
+					},
+					{
+						question: 'What should I bring for boarding?',
+						answer:
+							'Please bring your pet’s food, medications, feeding instructions, vaccination records if requested, and any comfort items approved by our team.',
+					},
+					{
+						question: 'What should I do if my pet needs urgent care?',
+						answer:
+							'If your pet needs urgent care, contact us as soon as possible. If your pet is experiencing a life-threatening emergency outside our availability, please contact an emergency veterinary clinic immediately.',
+					},
+					{
+						question: 'Can you help if my pet has special care needs?',
+						answer:
+							'Yes. Please let our team know about medical conditions, anxiety, dietary restrictions, medications, or behavioural concerns so we can prepare appropriate support.',
+					},
+				],
+			}}
+		/>
+	</div>
+</MainLayout>

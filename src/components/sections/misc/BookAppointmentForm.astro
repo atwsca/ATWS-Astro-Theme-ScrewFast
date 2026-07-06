@@ -10,11 +10,36 @@ import RadioGroupInput from '@components/ui/forms/input/RadioGroupInput.astro';
 
 import type { Option as DropdownOption } from '@components/ui/forms/input/DropdownSelect.astro';
 import type { Option as RadioGroupOption } from '@components/ui/forms/input/RadioGroupInput.astro';
-import { fontProviders } from 'astro/config';
 
+//Maps the locale from Astro.currentLocale into its equivalent language-Country code that we need.
+const localeMap = {
+	en: 'en-CA',
+	fr: 'fr-CA'
+} as const;
 
-const locale = Astro.currentLocale === 'fr' ? 'fr-CA' : 'en-CA';
-const subject = Astro.currentLocale === 'fr' ? '[fr-CA] Demande de rendez-vous' : '[en-CA] Appointment Booking Request';
+/*	Will set locale to the proper value using Astro.currentLocale and a localeMap. Example if Astro.currentLocale returns en for english then locale will be set to 'en-CA'.
+ *	Due to Astro.currentLocale returning 'string | undefined' the non-null assertion is required to tell typescript that it will never be undefined
+ *	and the "as keyof typeof localeMap" is required to tell typescript that its a key for localeMap since otherwise typescript will throw a fit.
+ */
+const locale = localeMap[Astro.currentLocale! as keyof typeof localeMap];
+
+const localizedSubjects = {
+	'en-CA': '[en-CA] Appointment Booking Request',
+	'fr-CA': '[fr-CA] Demande de rendez-vous'
+} as const;
+const subject = localizedSubjects[locale];
+
+const localizedRequiredText = {
+	'en-CA': ', required',
+	'fr-CA': ', obligatoire',
+} as const;
+const requiredText = localizedRequiredText[locale];
+
+const localizedCaptchaRequiredMessage = {
+	'en-CA': 'Please complete the CAPTCHA before submitting the form.',
+	'fr-CA': 'Veuillez compléter le CAPTCHA avant de soumettre le formulaire.'
+} as const;
+const captchaRequiredMessage = localizedCaptchaRequiredMessage[locale];
 
 //In cases like preferredTime where it will be passed to <RadioGroupInput> the options field must have "satisfies Option[]" after the array for every options field.
 const appointmentFormText = {
@@ -173,10 +198,34 @@ const appointmentFormText = {
 			visitedBefore: {
 				label: `Have you visited BrightPaws Vet before?`,
 				name: `Visited BrightPaws Vet Before`,
+				options: [
+					{
+						label: `Yes`,
+						value: `Yes`,
+					},
+					{
+						label: `No`,
+						value: `No`,
+					},
+					{
+						label: `Not Sure`,
+						value: `Not Sure`,
+					}
+				] satisfies RadioGroupOption[],
 			},
 			urgent: {
 				label: `Is this urgent?`,
 				name: `Urgent Appointment Request`,
+				options: [
+					{
+						label: `Yes`,
+						value: `Yes`,
+					},
+					{
+						label: `No`,
+						value: `No`,
+					},
+				] satisfies RadioGroupOption[],
 			},
 		},
 		additionalNotes: {
@@ -337,10 +386,34 @@ const appointmentFormText = {
 			visitedBefore: {
 				label: `Avez-vous déjà visité Vétérinaire BrightPaws?`,
 				name: `A déjà visité Vétérinaire BrightPaws`,
+				options: [
+					{
+						label: `Oui`,
+						value: `Oui`,
+					},
+					{
+						label: `Non`,
+						value: `Non`,
+					},
+					{
+						label: `Je ne sais pas`,
+						value: `Je ne sais pas`,
+					}
+				] satisfies RadioGroupOption[],
 			},
 			urgent: {
 				label: `Est-ce urgent?`,
 				name: `Demande de rendez-vous urgente`,
+				options: [
+					{
+						label: `Oui`,
+						value: `Oui`,
+					},
+					{
+						label: `Non`,
+						value: `Non`,
+					},
+				] satisfies RadioGroupOption[],
 			},
 		},
 		additionalNotes: {
@@ -358,18 +431,16 @@ const formText = appointmentFormText[locale];
 const accessKey = import.meta.env.Web3FormAccessKey;
 ---
 <section class="mx-auto max-w-[85rem] gap-4 px-4 py-14 sm:px-6 md:gap-8 lg:px-8 2xl:max-w-full">
-	<form id="book-appointment-form" action="https://api.web3forms" method="POST" class="grid gap-8 md:grid-cols-2">
+	<form id="book-appointment-form" action="https://api.web3forms.com/submit" method="POST" class="grid gap-8 md:grid-cols-2">
 		<input type="hidden" name="access_key" value={accessKey} />
 		<input type="hidden" name="subject" value={subject} />
 		<input type="hidden" name="submission-locale" value={locale} />
 
 		<section>
-			<!-- Owner Information -->
-			<!-- Contains: Full name (requried), Email (required), Phone (Required) -->
 			<h3 class="text-neutral-600 dark:text-neutral-400">{formText.owner.headerText}</h3>
 			<div class="mt-2">
 				<TextInput 
-					id="owner-firstname"
+					id="owner-first-name"
 					label={formText.owner.firstName.label}
 					name={formText.owner.firstName.name}
 					required
@@ -377,7 +448,7 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 			</div>
 			<div class="mt-2">
 				<TextInput
-					id="owner-lastname"
+					id="owner-last-name"
 					label={formText.owner.lastName.label}
 					name={formText.owner.lastName.name}
 					required
@@ -396,18 +467,11 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 					id="owner-phone"
 					label={formText.owner.phone.label}
 					name={formText.owner.phone.name}
+					required
 				/>
 			</div>
 		</section>
 		<section>
-			<!-- Pet Information -->
-			<!--
-				Contains: Pet Name (required),
-				Species (Dropdown)(required),
-				Breed,
-				Age (required),
-				Age Helper Text Disclaimer
-			-->
 			<h3 class="text-neutral-600 dark:text-neutral-400">{formText.petInformation.headerText}</h3>
 			<div class="mt-2"> 
 			<TextInput
@@ -445,15 +509,6 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 		</div>
 		</section>
 		<section class="md:col-span-2">
-			<!-- Appointment Details -->
-			<!-- 
-				Contains:
-					Reason for Visit (dropdown) (required),
-					Preferred Date (required), 
-					Preferred Time (Radio Buttons: Morning, Afternoon, Anytime) (required),
-					Have you visited before (Radio Buttons: Yes, No, Not Sure) (required),
-					Is this Urgent (Radio Buttons: Yes, No) (required)
-			-->
 			<h3 class="text-neutral-600 dark:text-neutral-400">{formText.appointmentDetails.headerText}</h3>
 			<div class="mt-2">
 			<DropdownSelect
@@ -461,6 +516,7 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 				label={formText.appointmentDetails.reason.label}
 				name={formText.appointmentDetails.reason.name}
 				options={formText.appointmentDetails.reason.options}
+				required
 			/>
 			</div>
 			<div class="mt-2">
@@ -472,20 +528,39 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 			/>
 			<p class="px-1 text-sm text-neutral-600 dark:text-neutral-400">{formText.appointmentDetails.preferredDate.note}</p>
 			</div>
-			<div class="mt-5">
-			<RadioGroupInput
+			<div class="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
+				<div>
+				<RadioGroupInput
 				id="appointment-preferred-time"
 				label={formText.appointmentDetails.preferredTime.label}
 				name={formText.appointmentDetails.preferredTime.name}
 				options={formText.appointmentDetails.preferredTime.options}
 				required
-			/>
+				/>
+				</div>
+				<div>
+				<RadioGroupInput
+				id="appointment-visited-before"
+				label={formText.appointmentDetails.visitedBefore.label}
+				name={formText.appointmentDetails.visitedBefore.name}
+				options={formText.appointmentDetails.visitedBefore.options}
+				required
+				/>
+				</div>
+				<div>
+				<RadioGroupInput
+				id="appointment-urgent"
+				label={formText.appointmentDetails.urgent.label}
+				name={formText.appointmentDetails.urgent.name}
+				options={formText.appointmentDetails.urgent.options}
+				required
+				/>
+				</div>
 			</div>
 		</section>
 
 		<section class="md:col-span-2">
-			<!-- Additional Notes (full width text area) -->
-			 <h3 class="text-neutral-600 dark:text-neutral-400">{formText.additionalNotes.headerText} <Fragment><span aria-hidden="true"> *</span><span class="sr-only">{Astro.currentLocale === 'fr' ? ', obligatoire' : ', required'}</span></Fragment></h3>
+			 <h3 class="text-neutral-600 dark:text-neutral-400">{formText.additionalNotes.headerText} <Fragment><span aria-hidden="true"> *</span><span class="sr-only">{requiredText}</span></Fragment></h3>
 			 <div class="mt-2">
 				<TextAreaInput
 					id="additional-notes-textarea"
@@ -498,12 +573,6 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 		</section>
 
 		<section class="md:col-span-2">
-			<!-- Photo / Records Disclaimer -->
-			<!--
-				Will contain following disclaimer:
-					Need to share photos or records?
-					For your privacy and security, we don’t collect files through this form. If needed, our team will reach out with secure options to share images or medical history.
-			-->
 			<p class="text-neutral-600 dark:text-neutral-400" set:html={formText.disclaimer} />
 		</section>
 		<section class="md:col-span-2">
@@ -562,15 +631,15 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 	<!-- Script for the web3forms h-captcha -->
 	<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
 	<!-- Ensure Captcha Filled Out. -->
-	<script type="text/javascript">
+	<script type="text/javascript" define:vars={{ captchaRequiredMessage }}>
 		const form = document.getElementById('book-appointment-form');
-		form.addEventListener('submit', function(e) {
+		form?.addEventListener('submit', function(e) {
 
-    		const hCaptcha = form.querySelector('textarea[name=h-captcha-response]').value;
+    		const hCaptcha = form.querySelector('textarea[name=h-captcha-response]')?.value;
 
 			if (!hCaptcha) {
 				e.preventDefault();
-				alert("Please fill out captcha field")
+				alert(captchaRequiredMessage)
 				return
 			}
 		});

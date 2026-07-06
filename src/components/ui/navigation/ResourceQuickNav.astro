@@ -1,0 +1,41 @@
+---
+import Icon from '@components/ui/icons/Icon.astro';
+const {
+    title,
+    items,
+    id = "quick-navigation",
+} = Astro.props;
+
+interface ResourceNavItem {
+    title: string;
+    description?: string;
+    href: string;
+}
+
+interface Props {
+    title: string;
+    items: ResourceNavItem[];
+    id?: string;
+}
+---
+<div id={id} class="px-4 sm:px-6 lg:px-8">
+    <h2 class="mb-6 text-2xl font-bold text-neutral-900 dark:text-neutral-100">{title}</h2>
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
+		{
+            items.map((item) => (
+                <a href={item.href} class="group rounded-xl border border-neutral-200 bg-neutral-50 p-6 dark:border-neutral-700 dark:bg-neutral-800/50 hover:bg-yellow-50 dark:hover:bg-yellow-500/5 hover:border-yellow-500 dark:hover:border-yellow-500">
+                    <div class="flex h-full flex-col">
+                        <h3 class="mb-2 text-lg font-semibold group-hover:text-yellow-600 dark:group-hover:text-yellow-400 text-neutral-900 dark:text-neutral-100">{item.title}</h3>
+
+                        {item.description && (
+                            <p class="grow text-sm text-neutral-600 dark:text-neutral-400">{item.description}</p>
+                        )}
+                        <div class="mt-4 flex justify-end text-neutral-500 transition-colors group-hover:text-yellow-500">
+							<Icon name="arrowRight" />
+						</div>
+                    </div>
+                </a>
+            ))
+        }
+    </div>
+</div>

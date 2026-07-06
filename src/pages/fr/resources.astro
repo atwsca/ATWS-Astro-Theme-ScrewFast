@@ -1,0 +1,252 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import heroImage from '@images/hero-image.avif';
+import ResourceQuickNav from '@components/ui/navigation/ResourceQuickNav.astro';
+import ResourceChecklistSection from '@/components/sections/resources/ResourceChecklistSection.astro';
+import FAQSection from '@/components/sections/misc/FAQ.astro';
+
+import { SITE } from '@data/constants';
+const pageTitle: string = `Ressources | ${SITE.title_fr}`;
+---
+<MainLayout
+	title={pageTitle}
+	structuredData={{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		'@id': `${SITE.url}/fr/resources/#webpage`,
+		'url': `${SITE.url}/fr/resources/`,
+		'name': `Ressources | ${SITE.title_fr}`,
+		'description':
+			'Consultez les ressources de Vétérinaire BrightPaws, incluant la préparation au toilettage et à la pension, des conseils en nutrition, des informations sur la vaccination, des conseils pour les rendez-vous, des recommandations pour les animaux âgés et des réponses aux questions fréquentes.',
+		'isPartOf': {
+			'@type': 'WebSite',
+			'@id': `${SITE.url}/#website`,
+			'url': `${SITE.url}/`,
+			'name': SITE.title_fr,
+			'description': SITE.description_fr,
+		},
+		'about': {
+			'@id': `${SITE.url}/#veterinaryClinic`,
+		},
+		'inLanguage': 'fr-CA',
+	}}
+>
+<HeroSection
+	title=`Votre <span
+		class="text-yellow-500 dark:text-yellow-400">équipe vétérinaire</span> de confiance`
+	subTitle="Chez Vétérinaire BrightPaws, nous avons à cœur d’aider les propriétaires à prendre des décisions éclairées concernant la santé et le bien-être de leurs animaux. Explorez nos ressources pour obtenir des conseils utiles sur la nutrition, les vaccinations, les rendez-vous, les soins aux animaux âgés, le toilettage et la pension."
+	withReview={false}
+	src={heroImage}
+	alt=" "
+/>
+<ResourceQuickNav
+	id="quick-navigation"
+	title="Navigation rapide"
+	items={[
+		{
+			title: 'Toilettage et pension',
+			description: 'Préparez votre animal pour les rendez-vous de toilettage et les séjours en pension.',
+			href: '#boarding-prep',
+		},
+		{
+			title: 'Nutrition et bien-être',
+			description: 'Conseils sur l’alimentation, la gestion du poids et le bien-être.',
+			href: '#nutrition',
+		},
+		{
+			title: 'Information sur la vaccination',
+			description: 'Découvrez pourquoi les vaccins sont importants et quand ils sont recommandés.',
+			href: '#vaccinations',
+		},
+		{
+			title: 'Préparer votre rendez-vous',
+			description: 'Informations utiles avant votre visite à notre clinique.',
+			href: '#appointment-prep',
+		},
+		{
+			title: 'Soins pour animaux âgés',
+			description: 'Accompagner votre animal pendant ses années de vieillesse.',
+			href: '#senior-care',
+		},
+		{
+			title: 'Questions fréquentes',
+			description: 'Trouvez des réponses aux questions courantes sur les rendez-vous, les dossiers médicaux, la pension et les soins.',
+			href: '#faqs',
+		},
+	]}
+/>
+
+<ResourceChecklistSection
+	id="boarding-prep"
+	title="Préparation au toilettage et à la pension"
+	subtitle="Aidez votre animal à se sentir à l’aise, en sécurité et bien pris en charge avant son rendez-vous de toilettage ou son séjour en pension."
+	cards={[
+		{
+			title: 'Avant le toilettage',
+			items: [
+				'Brossez votre animal à l’avance s’il est à l’aise avec cela.',
+				'Informez-nous de toute zone sensible, problème de peau ou anxiété.',
+				'Assurez-vous que votre animal ait eu l’occasion de faire ses besoins avant son arrivée.',
+				'Mentionnez toute expérience de toilettage difficile vécue auparavant.',
+			],
+		},
+		{
+			title: 'Avant la pension',
+			items: [
+				'Apportez la nourriture, les médicaments et les instructions d’alimentation de votre animal.',
+				'Identifiez clairement tous les effets personnels au nom de votre animal.',
+				'Fournissez les dossiers de vaccination à jour si demandés.',
+				'Partagez les coordonnées d’urgence ainsi que toute préoccupation médicale ou comportementale.',
+			],
+		},
+	]}
+	note="Si votre animal a des besoins particuliers, de l’anxiété, des exigences médicales ou des restrictions alimentaires, veuillez nous en informer avant sa visite afin que nous puissions nous préparer adéquatement."
+/>
+
+<ResourceChecklistSection
+	id="nutrition"
+	title="Conseils sur la nutrition et le bien-être"
+	subtitle="Une bonne alimentation joue un rôle important dans la santé globale et la qualité de vie de votre animal."
+	cards={[
+		{
+			title: 'Choisir la bonne alimentation',
+			items: [
+				'Choisissez une nourriture adaptée à l’âge et à l’étape de vie de votre animal.',
+				'Suivez les recommandations d’alimentation comme point de départ.',
+				'Consultez votre vétérinaire avant d’apporter des changements importants à son alimentation.',
+				'Assurez-vous qu’une eau fraîche soit toujours disponible.',
+			],
+		},
+		{
+			title: 'Maintenir un poids santé',
+			items: [
+				'Surveillez les gâteries et les restes de table.',
+				'Offrez de l’exercice et des activités de stimulation régulièrement.',
+				'Planifiez des examens de bien-être de routine.',
+				'Discutez de toute préoccupation liée au poids avec votre vétérinaire.',
+			],
+		},
+	]}
+	note="Chaque animal est unique. Notre équipe peut vous aider à élaborer un plan nutritionnel adapté à ses besoins particuliers."
+/>
+
+<ResourceChecklistSection
+	id="vaccinations"
+	title="Information sur la vaccination"
+	subtitle="Les vaccins aident à protéger les animaux contre des maladies évitables et contribuent à la santé de la communauté."
+	cards={[
+		{
+			title: 'Pourquoi les vaccins sont importants',
+			items: [
+				'Ils aident à prévenir des maladies graves.',
+				'Ils réduisent la propagation des maladies.',
+				'Ils protègent les animaux plus vulnérables.',
+				'Ils favorisent la santé et le bien-être à long terme.',
+			],
+		},
+		{
+			title: 'Avant votre rendez-vous de vaccination',
+			items: [
+				'Apportez les dossiers de vaccination précédents si disponibles.',
+				'Informez-nous de toute préoccupation concernant la santé de votre animal.',
+				'Surveillez votre animal après la vaccination.',
+				'Communiquez avec nous si vous remarquez des réactions inhabituelles.',
+			],
+		},
+	]}
+/>
+
+<ResourceChecklistSection
+	id="appointment-prep"
+	title="Préparer votre rendez-vous"
+	cards={[
+		{
+			title: 'Avant votre visite',
+			items: [
+				'Apportez tout dossier médical ou résultat d’analyse pertinent.',
+				'Notez les questions que vous souhaitez poser.',
+				'Apportez une liste des médicaments actuels.',
+				'Assurez-vous que les chiens sont en laisse et que les chats sont transportés dans une cage sécuritaire.',
+			],
+		},
+		{
+			title: 'Pendant votre rendez-vous',
+			items: [
+				'Partagez tout changement de comportement ou d’appétit.',
+				'Discutez ouvertement de vos préoccupations avec votre vétérinaire.',
+				'Posez des questions sur les options de traitement.',
+				'Examinez attentivement les instructions de suivi.',
+			],
+		},
+	]}
+/>
+
+<ResourceChecklistSection
+	id="senior-care"
+	title="Soins pour animaux âgés"
+	subtitle="Les besoins de santé des animaux peuvent évoluer avec l’âge."
+	cards={[
+		{
+			title: 'Surveiller les changements de santé',
+			items: [
+				'Observez les changements de mobilité.',
+				'Surveillez l’appétit et le poids.',
+				'Portez attention aux changements de comportement.',
+				'Planifiez des examens de bien-être réguliers.',
+			],
+		},
+		{
+			title: 'Favoriser une bonne qualité de vie',
+			items: [
+				'Offrez des espaces de repos confortables.',
+				'Adaptez l’exercice aux besoins de votre animal.',
+				'Suivez attentivement les consignes relatives aux médicaments.',
+				'Maintenez une routine stable et prévisible.',
+			],
+		},
+	]}
+/>
+
+<div id="faqs" class="scroll-mt-20">
+	<FAQSection
+		title="Questions fréquentes"
+		faqs={{
+			subTitle:
+				'Trouvez rapidement des réponses aux questions courantes sur les rendez-vous, les dossiers médicaux, la pension et les soins généraux.',
+			faqs: [
+				{
+					question: 'Dois-je prendre rendez-vous à l’avance ?',
+					answer:
+						'Les rendez-vous sont recommandés et requis pour la plupart des services de routine, des examens de bien-être et des consultations non urgentes. Si votre animal a besoin de soins urgents ou d’une intervention d’urgence, veuillez nous contacter dès que possible ou vous présenter directement à la clinique afin que notre équipe puisse vous aider.',
+				},
+				{
+					question: 'Que dois-je apporter lors de la première visite de mon animal ?',
+					answer:
+						'Veuillez apporter tout dossier médical disponible, l’historique des vaccinations, les médicaments actuels ainsi qu’une liste de questions ou de préoccupations.',
+				},
+				{
+					question: 'Acceptez-vous les photos ou dossiers médicaux via le formulaire de rendez-vous ?',
+					answer:
+						'Pour des raisons de confidentialité et de sécurité, nous ne recueillons pas de fichiers par l’intermédiaire du formulaire de rendez-vous. Si des photos ou des dossiers sont nécessaires, notre équipe communiquera avec vous pour vous proposer une méthode sécurisée.',
+				},
+				{
+					question: 'Que dois-je apporter pour un séjour en pension ?',
+					answer:
+						'Veuillez apporter la nourriture de votre animal, ses médicaments, les instructions d’alimentation, les dossiers de vaccination demandés ainsi que tout objet de confort approuvé par notre équipe.',
+				},
+				{
+					question: 'Que dois-je faire si mon animal a besoin de soins urgents ?',
+					answer:
+						'Si votre animal a besoin de soins urgents, communiquez avec nous dès que possible. En cas d’urgence mettant sa vie en danger en dehors de nos heures de disponibilité, veuillez contacter immédiatement une clinique vétérinaire d’urgence.',
+				},
+				{
+					question: 'Pouvez-vous aider les animaux ayant des besoins particuliers ?',
+					answer:
+						'Oui. Veuillez informer notre équipe de toute condition médicale, anxiété, restriction alimentaire, médication ou préoccupation comportementale afin que nous puissions offrir un soutien approprié.',
+				},
+			],
+		}}
+	/>
+</div>
+</MainLayout>
