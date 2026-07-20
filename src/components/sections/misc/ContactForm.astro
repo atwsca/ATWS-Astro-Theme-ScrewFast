@@ -1,0 +1,271 @@
+---
+// Import the necessary dependencies.
+import AuthBtn from '@components/ui/buttons/AuthBtn.astro';
+import TextInput from '@components/ui/forms/input/TextInput.astro';
+import EmailContactInput from '@components/ui/forms/input/EmailContactInput.astro';
+import PhoneInput from '@components/ui/forms/input/PhoneInput.astro';
+import TextAreaInput from '@components/ui/forms/input/TextAreaInput.astro';
+import DropdownSelect from '@components/ui/forms/input/DropdownSelect.astro';
+
+import type { Option as DropdownOption } from '@components/ui/forms/input/DropdownSelect.astro';
+
+//Maps the locale from Astro.currentLocale into its equivalent language-Country code that we need.
+const localeMap = {
+	en: 'en-CA',
+	fr: 'fr-CA'
+} as const;
+
+/*	Will set locale to the proper value using Astro.currentLocale and a localeMap. Example if Astro.currentLocale returns en for english then locale will be set to 'en-CA'.
+ *	Due to Astro.currentLocale returning 'string | undefined' the non-null assertion is required to tell typescript that it will never be undefined
+ *	and the "as keyof typeof localeMap" is required to tell typescript that its a key for localeMap since otherwise typescript will throw a fit.
+ */
+const locale = localeMap[Astro.currentLocale! as keyof typeof localeMap];
+
+const contactFormText = {
+    'en-CA': {
+        locale: {
+            name: `Form Language`,
+        },
+        subject: `[en-CA] Contact Form Submission`,
+        captchaRequiredMessage: `Please complete the CAPTCHA before submitting the form.`,
+
+        firstName: {
+            label: `First Name`,
+            name: `First Name`,
+        },
+        lastName: {
+            label: `Last Name`,
+            name: `Last Name`,
+        },
+        email: {
+            label: `Email Address`,
+            name: `Email Address`,
+        },
+        phone: {
+            label: `Phone Number`,
+            name: `Phone Number`,
+        },
+        contactReason: {
+            label: `Reason for Contact`,
+            name: `Reason for Contact`,
+            options: [
+                {
+                    label: `General Question`,
+                    value: `General Question`,
+                },
+                {
+                    label: `Prescription Refill`,
+                    value: `Prescription Refill`,
+                },
+                {
+                    label: `Medical Records Request`,
+                    value: `Medical Records Request`,
+                },
+                {
+                    label: `Billing or Payment Question`,
+                    value: `Billing or Payment Question`,
+                },
+                {
+                    label: `Feedback or Compliment`,
+                    value: `Feedback or Compliment`,
+                },
+                {
+                    label: `Other`,
+                    value: `Other`,
+                }
+            ] satisfies DropdownOption[],
+        },
+        message: {
+            label: `Message`,
+            name: `Message`,
+        },
+        submitButtonText: `Send Message`,
+    },
+    'fr-CA': {
+        locale: {
+            name: `Version linguistique du formulaire`,
+        },
+        subject: `[fr-CA] Soumission du formulaire de contact`,
+        captchaRequiredMessage: `Veuillez compléter le CAPTCHA avant de soumettre le formulaire.`,
+        firstName: {
+            label: `Prénom`,
+            name: `Prénom`,
+        },
+        lastName: {
+            label: `Nom de famille`,
+            name: `Nom de famille`,
+        },
+        email: {
+            label: `Adresse e-mail`,
+            name: `Adresse e-mail`,
+        },
+        phone: {
+            label: `Numéro de téléphone`,
+            name: `Numéro de téléphone`,
+        },
+        contactReason: {
+            label: `Raison du contact`,
+            name: `Raison du contact`,
+            options: [
+                {
+                    label: `Question générale`,
+                    value: `Question générale`,
+                },
+                {
+                    label: `Renouvellement d’ordonnance`,
+                    value: `Renouvellement d’ordonnance`,
+                },
+                {
+                    label: `Demande de dossier médical`,
+                    value: `Demande de dossier médical`,
+                },
+                {
+                    label: `Question sur la facturation ou le paiement`,
+                    value: `Question sur la facturation ou le paiement`,
+                },
+                {
+                    label: `Commentaire ou compliment`,
+                    value: `Commentaire ou compliment`,
+                },
+                {
+                    label: `Autre`,
+                    value: `Autre`,
+                }
+            ] satisfies DropdownOption[],
+        },
+        message: {
+            label: `Message`,
+            name: `Message`,
+        },
+        submitButtonText: `Envoyer le message`,
+    }  
+}
+
+const formText = contactFormText[locale];
+const captchaRequiredMessage = formText.captchaRequiredMessage;
+const accessKey = import.meta.env.Web3FormAccessKey;
+---
+<section class="mx-auto max-w-[85rem] gap-4 px-4 sm:px-6 md:gap-8 lg:px-8 2xl:max-w-full">
+    <form id="contact-form" action="" method="">
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="subject" value={formText.subject} />
+		<input type="hidden" name={formText.locale.name} value={locale} />
+        <div>
+            <TextInput
+                id="first-name"
+                label={formText.firstName.label}
+                name={formText.firstName.name}
+                required
+            />
+        </div>
+        <div class="mt-4">
+            <TextInput
+                id="last-name"
+                label={formText.lastName.label}
+                name={formText.lastName.name}
+                required
+            />
+        </div>
+        <div class="mt-4">
+            <EmailContactInput
+				id="email"
+				label={formText.email.label}
+				name={formText.email.name}
+				required
+			/>
+        </div>
+        <div class="mt-4">
+            <PhoneInput
+				id="phone"
+				label={formText.phone.label}
+				name={formText.phone.name}
+				required
+			/>
+        </div>
+        <div class="mt-4">
+            <DropdownSelect
+				id="contact-reason"
+				label={formText.contactReason.label}
+				name={formText.contactReason.name}
+				options={formText.contactReason.options}
+				required
+			/>
+        </div>
+        <h3 class="mt-4 text-neutral-600 dark:text-neutral-400" aria-hidden="true">{formText.message.label} *</h3>
+        <div class="mt-2">
+            <TextAreaInput
+					id="message"
+					label={formText.message.label}
+					name={formText.message.name}
+					required
+				/>
+        </div>
+        <div class="mt-4">
+            <div id="form-h-captcha" class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" data-lang={Astro.currentLocale} data-theme="light" data-captcha="true"></div>
+            <script is:inline>
+				let hcaptchaWidgetId = null;
+				let previousDarkModeState = document.documentElement.classList.contains('dark');
+
+				function getCaptchaTheme() {
+					return document.documentElement.classList.contains('dark')
+						? 'dark'
+						: 'light';
+				}
+
+				function renderCaptcha() {
+					const container = document.getElementById('form-h-captcha');
+
+					if (!container || !window.hcaptcha) return;
+
+					container.innerHTML = '';
+
+					hcaptchaWidgetId = window.hcaptcha.render(container, {
+						sitekey: container.dataset.sitekey,
+						theme: getCaptchaTheme(),
+						hl: container.dataset.lang,
+					});
+				}
+
+				window.addEventListener('load', renderCaptcha);
+
+				const observer = new MutationObserver(() => {
+					const currentDarkModeState =
+						document.documentElement.classList.contains('dark');
+
+					if (currentDarkModeState === previousDarkModeState) {
+						return;
+					}
+
+					previousDarkModeState = currentDarkModeState;
+					renderCaptcha();
+				});
+
+				observer.observe(document.documentElement, {
+					attributes: true,
+					attributeFilter: ['class'],
+				});
+			</script>
+        </div>
+        <div class="mt-4 mb-4">
+            <AuthBtn 
+				title={formText.submitButtonText}
+			/>
+        </div>
+    </form>
+    <!-- Script for the web3forms h-captcha -->
+	<script src="https://js.hcaptcha.com/1/api.js?render=explicit" async defer></script>
+	<!-- Ensure Captcha Filled Out. -->
+	<script type="text/javascript" define:vars={{ captchaRequiredMessage }}>
+		const form = document.getElementById('book-appointment-form');
+		form?.addEventListener('submit', function(e) {
+
+    		const hCaptcha = form.querySelector('textarea[name=h-captcha-response]')?.value;
+
+			if (!hCaptcha) {
+				e.preventDefault();
+				alert(captchaRequiredMessage);
+				return;
+			}
+		});
+	</script>
+</section>
