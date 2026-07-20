@@ -1,7 +1,10 @@
 ---
 // Import the necessary components
 import MainLayout from '@/layouts/MainLayout.astro';
-import ContactSection from '@components/sections/fr/ContactSection_fr.astro';
+import HeroSection from '@components/sections/landing/HeroSection.astro';
+import heroImage from '@images/hero-image.avif';
+import ContactForm from '@components/sections/misc/ContactForm.astro';
+
 import { SITE } from '@data/constants';
 
 const pageTitle: string = `Nous Contacter | ${SITE.title}`;
@@ -10,28 +13,23 @@ const metaDescription =
 const ogTitle = 'Nous Contacter | ScrewFast';
 ---
 
-<MainLayout
-	title={pageTitle}
-	lang="fr"
-	customDescription={metaDescription}
-	customOgTitle={ogTitle}
-	structuredData={{
-		'@context': 'https://schema.org',
-		'@type': 'WebPage',
-		'@id': 'https://screwfast.uk/fr/contact',
-		url: 'https://screwfast.uk/fr/contact',
-		name: 'Nous Contacter | ScrewFast',
-		description:
-			"Vous avez des questions ou souhaitez discuter d'un projet ? Contactez-nous et élaborons ensemble la solution parfaite avec nos outils et services.",
-		isPartOf: {
-			'@type': 'WebSite',
-			url: 'https://screwfast.uk/fr/',
-			name: 'ScrewFast',
-			description:
-				'ScrewFast propose des outils matériels de premier ordre et des services de construction experts pour répondre à tous vos besoins de projet.',
-		},
-		inLanguage: 'fr',
-	}}
->
-	<ContactSection />
+<MainLayout>
+	<HeroSection
+		title=`Nous sommes là pour <span class="text-yellow-500 dark:text-yellow-400">vous aider</span>`
+		subTitle="Vous avez une question, besoin d’aide ou souhaitez communiquer avec notre équipe? Utilisez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais. Que ce soit pour demander un dossier médical, poser une question sur la facturation ou obtenir plus d’informations, nous sommes heureux de vous aider."
+		withReview={false}
+		src={heroImage}
+		alt=" "
+	/>
+	<div class="flex flex-row">
+		<div class="basis-2/3">
+			<ContactForm />
+		</div>
+		<div class="basis-1/3">
+			<div class="rounded-xl border border-neutral-400 dark:border-neutral-700 px-4 py-4">
+				<h3 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Portfolio Note: Location Map, Address, and Phone Details</h3>
+				<p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">This demo site does not include an interactive map because BrightPaws Vet is a fictional business created for demonstration purposes. On a production website, this is the location where we would place an embedded google map, the business address and a phone number for the business.</p>
+			</div>
+		</div>
+	</div>
 </MainLayout>
