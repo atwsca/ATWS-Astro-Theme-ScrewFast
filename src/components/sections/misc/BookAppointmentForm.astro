@@ -23,27 +23,15 @@ const localeMap = {
  */
 const locale = localeMap[Astro.currentLocale! as keyof typeof localeMap];
 
-const localizedSubjects = {
-	'en-CA': '[en-CA] Appointment Booking Request',
-	'fr-CA': '[fr-CA] Demande de rendez-vous'
-} as const;
-const subject = localizedSubjects[locale];
-
-const localizedRequiredText = {
-	'en-CA': ', required',
-	'fr-CA': ', obligatoire',
-} as const;
-const requiredText = localizedRequiredText[locale];
-
-const localizedCaptchaRequiredMessage = {
-	'en-CA': 'Please complete the CAPTCHA before submitting the form.',
-	'fr-CA': 'Veuillez compléter le CAPTCHA avant de soumettre le formulaire.'
-} as const;
-const captchaRequiredMessage = localizedCaptchaRequiredMessage[locale];
-
-//In cases like preferredTime where it will be passed to <RadioGroupInput> the options field must have "satisfies Option[]" after the array for every options field.
 const appointmentFormText = {
 	'en-CA': {
+		form: {
+			locale: {
+				name: `Form Language`,
+			},
+			subject: `[en-CA] Appointment Booking Request`,
+			captchaRequiredMessage: `Please complete the CAPTCHA before submitting the form.`
+		},
 		owner: {
 			headerText: `Owner Information`,
 			firstName: {
@@ -238,6 +226,14 @@ const appointmentFormText = {
 		submitButtonText: `Book Appointment`,
 	},
 	'fr-CA': {
+		form: {
+			locale: {
+				name: `Version linguistique du formulaire`,
+			},
+			subject: `[fr-CA] Demande de rendez-vous`,
+			captchaRequiredMessage: `Veuillez compléter le CAPTCHA avant de soumettre le formulaire.`
+
+		},
 		owner: {
 			headerText: `Informations du propriétaire`,
 			firstName: {
@@ -428,13 +424,14 @@ const appointmentFormText = {
 } as const;
 
 const formText = appointmentFormText[locale];
+const captchaRequiredMessage = formText.form.captchaRequiredMessage;
 const accessKey = import.meta.env.Web3FormAccessKey;
 ---
 <section class="mx-auto max-w-[85rem] gap-4 px-4 py-14 sm:px-6 md:gap-8 lg:px-8 2xl:max-w-full">
 	<form id="book-appointment-form" action="https://api.web3forms.com/submit" method="POST" class="grid gap-8 md:grid-cols-2">
 		<input type="hidden" name="access_key" value={accessKey} />
-		<input type="hidden" name="subject" value={subject} />
-		<input type="hidden" name="submission-locale" value={locale} />
+		<input type="hidden" name="subject" value={formText.form.subject} />
+		<input type="hidden" name={formText.form.locale.name} value={locale} />
 
 		<section>
 			<h3 class="text-neutral-600 dark:text-neutral-400">{formText.owner.headerText}</h3>
@@ -560,7 +557,7 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 		</section>
 
 		<section class="md:col-span-2">
-			 <h3 class="text-neutral-600 dark:text-neutral-400">{formText.additionalNotes.headerText} <Fragment><span aria-hidden="true"> *</span><span class="sr-only">{requiredText}</span></Fragment></h3>
+			 <h3 class="text-neutral-600 dark:text-neutral-400" aria-hidden="true">{formText.additionalNotes.headerText} *</h3>
 			 <div class="mt-2">
 				<TextAreaInput
 					id="additional-notes-textarea"
@@ -639,8 +636,8 @@ const accessKey = import.meta.env.Web3FormAccessKey;
 
 			if (!hCaptcha) {
 				e.preventDefault();
-				alert(captchaRequiredMessage)
-				return
+				alert(captchaRequiredMessage);
+				return;
 			}
 		});
 	</script>
